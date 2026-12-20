@@ -1,0 +1,8 @@
+=== fig_lipschitz_certificate ===
+True L values: [0.5, 0.9, 1.0, 1.1]
+  L_true=0.50: Lhat_n=0.4112, mean ratio=0.3403
+  L_true=0.90: Lhat_n=0.7302, mean ratio=0.6123
+  L_true=1.00: Lhat_n=0.8066, mean ratio=0.6804
+  L_true=1.10: Lhat_n=0.9170, mean ratio=0.7481
+Bootstrap-std ns: [np.int64(32), np.int64(42), np.int64(55), np.int64(73), np.int64(96), np.int64(127), np.int64(168), np.int64(223), np.int64(294), np.int64(389), np.int64(513), np.int64(679), np.int64(897), np.int64(1185), np.int64(1566), np.int64(2069), np.int64(2734), np.int64(3613), np.int64(4775), np.int64(6310)]
+Bootstrap stds:   [0.0173, 0.0154, 0.0147, 0.0144, 0.0135, 0.0141, 0.0123, 0.0132, 0.0121, 0.012, 0.012, 0.0111, 0.0107, 0.0106, 0.0107, 0.0097, 0.0089, 0.007, 0.0063, 0.0046]

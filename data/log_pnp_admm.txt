@@ -1,0 +1,4 @@
+=== fig_pnp_admm ===
+PSNR blurry/noisy: 22.07 dB
+PSNR PnP-ADMM out: 23.40 dB
+PSNR improvement:  1.33 dB

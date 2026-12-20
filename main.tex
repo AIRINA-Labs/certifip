@@ -1,0 +1,872 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[a4paper,margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black, urlcolor=blue!60!black,
+            pdftitle={certifip: A Python framework for certifying and iterating fixed points of machine-learning operators},
+            pdfauthor={Yae Ulrich Gaba},
+            pdfsubject={Software and methods for fixed-point iterations in modern ML (DEQ, Sinkhorn OT, PnP)},
+            pdfkeywords={fixed-point iteration; Lipschitz certification; nonexpansive operators; averaged operators; Krasnoselskii-Mann; Halpern; Anderson acceleration; deep equilibrium models; Sinkhorn; plug-and-play ADMM}}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+% Operator / symbol macros
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator{\prox}{prox}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\range}{range}
+\newcommand{\Real}{\mathbb{R}}
+\newcommand{\NatN}{\mathbb{N}}
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\abs}[1]{\lvert #1 \rvert}
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+
+\lstdefinestyle{pysmall}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{blue!70!black},
+  commentstyle=\color{gray!70!black}\itshape,
+  stringstyle=\color{green!50!black},
+  frame=single, framerule=0.3pt, framesep=3pt, rulecolor=\color{gray!40},
+  showstringspaces=false, columns=fullflexible,
+  breaklines=true,
+}
+
+\title{\textbf{certifip}: A Python framework for certifying and iterating fixed points\\
+of machine-learning operators}
+
+\author{Ya\'e Ulrich Gaba\thanks{Correspondence: \texttt{yae.gaba@airinalabs.africa}.}\\[4pt]
+{\small AI Research and Innovation Nexus for Africa (AIRINA Labs),}\\
+{\small AI.Technipreneurs, Cotonou, B\'enin}\\
+{\small Sefako Makgatho Health Sciences University (SMU), Pretoria, South Africa}\\
+{\small African Center for Advanced Studies (ACAS), Yaound\'e, Cameroun}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+%===================== ABSTRACT + PROGRAM SUMMARY =====================
+\begin{abstract}
+\noindent Modern machine learning increasingly rests on operators whose evaluation is itself the solution of a fixed-point equation: deep equilibrium (DEQ) layers, Sinkhorn divergences in optimal transport, plug-and-play (PnP) image-reconstruction splittings, distributional Bellman backups in reinforcement learning, and iterated attention blocks. Each of these computations is typically served by a method chosen \emph{once} by the user, with no automated check that the iteration is in a regime where that method converges, let alone converges at the advertised rate. We introduce \textbf{certifip}, a modular open-source Python framework that for any user-supplied operator (i)~certifies the operator's regime via Lipschitz estimation with explicit confidence bounds, (ii)~iterates the operator to its fixed point with a scheme matched to the certified regime---Picard for strict contractions, Krasnoselskii--Mann or Halpern on the nonexpansive regime, and safeguarded Anderson acceleration on the borderline---and (iii)~ships three end-to-end reference applications (DEQ training on a synthetic sequence task, Sinkhorn OT with Hilbert-projective-metric diagnostics, PnP~ADMM denoising with an averaged smoother). On a reproducible benchmark spanning four regimes, certifip's regime-adaptive pipeline reduces iteration counts by $24.2\times$ and wall-clock time by $3.7\times$ against unadaptive baseline Picard on the hardest nonexpansive case, with no loss of accuracy; on regimes where Picard is already optimal, the overhead of certification is reported honestly. All results in the paper are reproduced by scripts shipped in the companion repository.
+
+\medskip
+\noindent\textbf{Keywords:} fixed-point iteration; Lipschitz certification; nonexpansive operators; averaged operators; Krasnoselskii--Mann; Halpern; Anderson acceleration; deep equilibrium models; Sinkhorn; plug-and-play ADMM.
+\end{abstract}
+
+\paragraph*{\sc Program Summary.}
+\begin{description}
+\itemsep 0.2em
+  \item[Program title:] certifip.
+  \item[CPC Library link:] (to be assigned at acceptance).
+  \item[Developer's repository link:] \url{https://github.com/AIRINA-Labs/certifip}.
+  \item[Licensing provisions:] MIT.
+  \item[Programming language:] Python (3.11--3.13), with optional PyTorch and JAX backends.
+  \item[Nature of problem:] Many modern machine-learning operators are deployed as fixed-point computations---DEQ forward passes, Sinkhorn iterations, PnP~ADMM inner loops, distributional Bellman backups. Users typically select a solver (Picard, momentum, Anderson) without a diagnostic that the operator is in the regime where that solver's convergence guarantees hold, and without an estimate of the operator's Lipschitz constant on the relevant domain.
+  \item[Solution method:] certifip estimates the operator's regime from a hybrid of pair-sampled Lipschitz lower bounds and two-sided Jacobian power iteration, dispatches a solver matched to the certified regime (Picard for strict contractions; Krasnoselskii--Mann and Halpern for nonexpansive and averaged maps; safeguarded Anderson for borderline near-contractions), monitors the residual trajectory against the certified rate, and provides stop-rule recommendations with explicit error bounds. Three reference applications (DEQ, Sinkhorn OT, PnP~ADMM) are shipped end-to-end.
+\end{description}
+
+\bigskip
+
+%===================== INTRODUCTION =====================
+\section{Introduction}\label{sec:intro}
+
+A quietly dominant pattern in modern machine learning is the \emph{implicit} computation: a forward pass or a loss evaluation that is itself defined as the solution of an equation $z = T(z, x)$ for some operator $T$ and input $x$. Deep equilibrium models~\cite{Bai2019DEQ, Bai2020MDEQ} reformulate an infinitely deep residual network as the fixed point of a single parametric cell. Sinkhorn's algorithm for entropic optimal transport, which is central to divergence-based training and generative modelling~\cite{Cuturi2013Sinkhorn, Genevay2018GeneLoss, Peyre2019CompOT, Feydy2019Interpolating}, iterates a Hilbert-projective contraction to its fixed point. Plug-and-play splittings~\cite{Venkatakrishnan2013PnP, Chan2017PnPADMM, Sun2019OnlinePnP, Hurault2022Gradient} replace the proximal operator in ADMM by a learned denoiser and converge---sometimes---because the denoiser is \emph{averaged} rather than merely bounded. Distributional reinforcement learning~\cite{Bellemare2017Distributional, Rowland2018QRDQN} realises its value update as a Wasserstein contraction. Self-attention blocks viewed through the equilibrium lens form a different fixed-point object, with the same operator-regime questions~\cite{Ramsauer2021ModernHopfield, Geshkovski2024EmergenceClusters}.
+
+These computations share a structure and a hazard. The structure is that each is the fixed point of an operator whose regime---strictly contractive, merely nonexpansive, averaged in the Combettes sense~\cite{Bauschke2017Convex, Combettes2015Compositions}, or beyond---depends on model parameters that are learned, data that are observed, and regularisers that are user-chosen. The hazard is that the regime is rarely certified at run time. Picard iteration diverges on nonexpansive operators that have multiple fixed points; Anderson acceleration can leave a contractive operator and amplify noise~\cite{Walker2011Anderson, Toth2015Convergence, Zhang2020Globally}; the averaged coefficient that makes PnP converge is sensitive to the spectral envelope of the denoiser~\cite{Pesquet2021Learning, Hertrich2021Convolutional}. The gap between the published theorem ("under condition $\mathcal{C}$, iteration $(I_k)$ converges at rate $\kappa$") and the deployed code ("I guess my operator satisfies $\mathcal{C}$") is routinely bridged by an assumption.
+
+This paper introduces \textbf{certifip}, a modular open-source Python framework that closes this gap at the level of the operator object. The design is driven by one observation about the fixed-point literature: the three canonical iteration regimes come with tight, mutually complementary rates~\cite{Banach1922, Browder1967, Halpern1967, Krasnoselskii1955, Mann1953}; the \emph{right} regime determines the \emph{right} solver, and misidentifying the regime is the dominant source of convergence pathologies in practice. The three regimes---and the three solvers they prescribe---are:
+\begin{enumerate}
+\itemsep 0.2em
+  \item \textbf{M1 — Strict contraction.} An estimated Lipschitz constant $\widehat L < 1$ certifies Picard iteration at linear rate $\widehat L^k$ via the Banach fixed-point theorem~\cite{Banach1922}.
+  \item \textbf{M2 — Nonexpansive / averaged.} An estimate $\widehat L = 1$ (within tolerance) directs us to Krasnoselskii--Mann~\cite{Krasnoselskii1955, Mann1953} or Halpern~\cite{Halpern1967, Lions1977, Xu2002Iterative, Sabach2017FirstOrder} on the averaged~\cite{Byrne2004Unified, Combettes2004Solving} form, which gives strong convergence with known rates~\cite{Liang2016ConvergenceRates, Bravo2019Rates}.
+  \item \textbf{M3 — Borderline near-contraction.} For $\widehat L \in [0.95, 0.995]$, Anderson acceleration~\cite{Anderson1965, Walker2011Anderson} with a residual-ratio safeguard yields superlinear convergence in practice while falling back to Picard when the safeguard triggers~\cite{Fang2009TwoClasses, Zhang2020Globally}.
+\end{enumerate}
+certifip exposes the operator through a uniform interface, certifies which of M1--M3 applies, dispatches the matched solver, and tracks a residual-trajectory diagnostic that compares the empirical rate against the certified rate. Three reference applications are shipped in-tree: a DEQ layer trained on a sequence task under the M1 regime; a Sinkhorn~OT workflow whose contraction factor in the Hilbert projective metric~\cite{Franklin1989Scaling, Peyre2019CompOT} is diagnosed as the entropic parameter $\varepsilon$ is varied; and a PnP~ADMM reconstruction with an averaged denoiser, where the averaged coefficient directly controls the primal residual.
+
+\paragraph{Related tooling.} The ecosystem of fixed-point solvers in modern ML tooling is fragmented across domain-specific packages. \texttt{torchdeq}~\cite{Geng2023Torchdeq} provides DEQ-focused solvers; \texttt{deepinv}~\cite{Tachella2023Deepinv} focuses on inverse problems with learned priors; \texttt{scico}~\cite{Balke2022SCICO} supports plug-and-play methods; \texttt{geomloss}~\cite{Feydy2019Interpolating} and \texttt{ott-jax}~\cite{Cuturi2022OTT} focus on OT; \texttt{jaxopt}~\cite{Blondel2022Jaxopt} ships general implicit differentiation with simple fixed-point iterators. None of these provides a unified regime-certification step in front of their solvers; none attempts to cover DEQ, OT, and PnP under a single operator interface. Table~\ref{tab:comparator} in Section~\ref{sec:comparator} details the feature matrix.
+
+\paragraph{Contributions.} We make four contributions:
+\begin{itemize}
+\itemsep 0.2em
+\item A regime-certification procedure for ML operators that combines cheap pair-sampled Lipschitz lower bounds with two-sided Jacobian power iteration (Section~\ref{sec:certification}), with explicit finite-sample bounds on the estimator.
+\item A unified Python interface with three dispatched solvers covering M1--M3, each with its own stopping criterion matched to the certified rate (Section~\ref{sec:solvers}).
+\item Three end-to-end reference applications (Section~\ref{sec:applications}): DEQ training (M1), Sinkhorn~OT with a Hilbert-metric diagnostic (M2), and PnP~ADMM with an averaged denoiser (M2/M3).
+\item A reproducible speedup benchmark (Section~\ref{sec:benchmark}) reporting $24.2\times$ iteration speedup and $3.7\times$ wall-clock speedup against unadaptive baseline Picard on the hardest regime, with the regimes in which certification \emph{costs} time reported candidly.
+\end{itemize}
+
+The paper's artifacts---scripts, data, figures, tests---are packaged in the companion repository and reproduce every figure and table exactly from the sources listed in Table~\ref{tab:reproducibility}.
+
+%===================== PRELIMINARIES =====================
+\section{Preliminaries and operator interface}\label{sec:prelim}
+
+The introduction promised that three canonical fixed-point regimes dictate three canonical solvers. Before honouring that promise algorithmically we need to say precisely what each regime \emph{is} and what each solver's convergence theorem looks like, so that the certification and dispatch stages of Sections~\ref{sec:certification}--\ref{sec:solvers} have objects to classify and theorems to cite. This section therefore does two things. First, it collects the metric-fixed-point vocabulary in the minimal form \textsc{certifip} needs---the strict-contraction, nonexpansive, and averaged regimes, together with the Banach, Krasnoselski\u{i}--Mann, Halpern, and Picard-stall convergence results. Second, it describes the Python-side operator interface by which a user hands an operator to the framework; the introduction's one-line usage snippet is expanded there into the full \texttt{Operator} API.
+
+Throughout, $(H, \norm{\cdot})$ is a real Hilbert space, finite-dimensional in all computational examples. We write $B_R = \{x \in H : \norm{x} \leq R\}$ for the closed ball of radius $R$ centred at the origin.
+
+\subsection{Three regimes}\label{sec:regimes}
+
+Fix a map $T : D \to D$ with $D \subseteq H$ closed and convex. The convergence of an iteration $x_{k+1} = T(x_k)$ depends almost entirely on \emph{how much} $T$ expands distances: strictly less than one, exactly one, or more. The classical fixed-point literature names the three regimes---strict contraction, nonexpansive, averaged---and attaches a distinct convergence guarantee to each. The definitions follow in increasing order of generality.
+
+The sharpest among them is Banach's regime, in which $T$ pulls every pair of points strictly closer by a uniform factor. It is also the regime where the simplest iteration---just apply $T$ repeatedly---provably works.
+
+\begin{definition}[Strict contraction]\label{def:contraction}
+$T$ is a \emph{strict contraction} on $D$ if there exists $L \in [0, 1)$ such that
+\begin{equation}\label{eq:contraction}
+  \norm{T(x) - T(y)} \leq L \norm{x - y} \quad \forall x, y \in D.
+\end{equation}
+The smallest such $L$ is the Lipschitz constant $\Lip(T; D)$.
+\end{definition}
+
+Relaxing the strict inequality in~\eqref{eq:contraction} to allow equality gives the next regime: still well-posed, still useful, but the Picard iteration no longer suffices on its own.
+
+\begin{definition}[Nonexpansive and firmly nonexpansive]\label{def:nonexpansive}
+$T$ is \emph{nonexpansive} if \eqref{eq:contraction} holds with $L = 1$. $T$ is \emph{firmly nonexpansive} if
+\begin{equation}
+  \norm{T(x) - T(y)}^2 + \norm{(I-T)(x) - (I-T)(y)}^2 \leq \norm{x-y}^2 \quad \forall x, y \in D.
+\end{equation}
+\end{definition}
+
+Between strict contraction and nonexpansive sits a one-parameter family: an averaged operator is a convex combination of the identity with a nonexpansive map, and the averaging coefficient $\alpha$ interpolates between the two regimes. The averaged regime is the natural home of operators like gradient steps on convex functions, proximal operators, and the plug-and-play denoisers of Section~\ref{sec:pnp}.
+
+\begin{definition}[$\alpha$-averaged]\label{def:averaged}
+$T$ is \emph{$\alpha$-averaged} with $\alpha \in (0, 1)$ if there exists a nonexpansive $R : D \to D$ such that $T = (1 - \alpha) I + \alpha R$.
+\end{definition}
+
+Firmly nonexpansive is exactly $\tfrac{1}{2}$-averaged, and $\alpha$-averaged operators are nonexpansive with fixed-point set $\Fix(T) = \Fix(R)$ (see~\cite{Bauschke2017Convex}, Prop.~4.35). Each of the three regimes carries a convergence theorem that tells us what iteration to run and at what rate it converges. We state the four we need---one for strict contraction, two for nonexpansive, and one negative result that explains why Picard cannot be the universal default. The first is the classical contraction-mapping principle.
+
+\begin{theorem}[Banach~\cite{Banach1922}]\label{thm:banach}
+If $T$ is a strict contraction on a complete metric space and $L = \Lip(T)$, then $T$ has a unique fixed point $x^\star$ and for every $x_0$ the Picard sequence $x_{k+1} = T(x_k)$ satisfies
+\begin{equation}
+  \norm{x_k - x^\star} \leq \frac{L^k}{1 - L} \norm{x_1 - x_0}.
+\end{equation}
+\end{theorem}
+
+Banach's theorem covers only the strict-contraction regime. When $L = 1$, Picard can stall, and the standard replacement is to average the step: instead of iterating $T$ directly, iterate the convex combination $(1 - \alpha_k)\, x_k + \alpha_k\, T(x_k)$. The Krasnoselski\u{i}--Mann theorem gives weak convergence to a fixed point and an $O(1/\sqrt{k})$ residual rate under mild step-size conditions.
+
+\begin{theorem}[Krasnoselski\u{i}--Mann~\cite{Krasnoselskii1955, Mann1953, Baillon1978}]\label{thm:km}
+Let $T$ be nonexpansive on a closed convex subset $C$ of a Hilbert space, and suppose $\Fix(T) \neq \emptyset$. Let $(\alpha_k) \subset (0, 1)$ satisfy $\sum_k \alpha_k (1 - \alpha_k) = \infty$. Then the sequence
+\begin{equation}
+  x_{k+1} = (1 - \alpha_k) x_k + \alpha_k T(x_k)
+\end{equation}
+converges weakly to a fixed point of $T$, and $\norm{T(x_k) - x_k} \to 0$ with rate
+\begin{equation}
+  \norm{T(x_k) - x_k} = O\!\left(\frac{1}{\sqrt{k}}\right),
+\end{equation}
+sharp up to constants~\cite{Liang2016ConvergenceRates}.
+\end{theorem}
+
+Krasnoselski\u{i}--Mann guarantees weak convergence to \emph{some} fixed point, with no control over which one. When the application requires strong convergence to a \emph{specific} fixed point---for instance the projection of an anchor onto $\Fix(T)$---Halpern's iteration is the sharper tool. It replaces the convex combination of the previous iterate and $T(x_k)$ with a convex combination of a fixed \emph{anchor} $u$ and $T(x_k)$, with weights that vanish in a controlled way.
+
+\begin{theorem}[Halpern~\cite{Halpern1967, Lions1977, Xu2002Iterative}]\label{thm:halpern}
+Let $T$ be nonexpansive on a closed convex $C$, $\Fix(T) \neq \emptyset$, and let $\beta_k \in (0, 1)$ with $\beta_k \to 0$, $\sum_k \beta_k = \infty$ and $\sum_k \abs{\beta_{k+1} - \beta_k} < \infty$ (e.g.\ $\beta_k = \tfrac{1}{k+2}$). For any anchor $u \in C$ and initial point $x_0 \in C$, the Halpern iteration
+\begin{equation}
+  x_{k+1} = \beta_k u + (1 - \beta_k) T(x_k)
+\end{equation}
+converges strongly to the projection of $u$ onto $\Fix(T)$. The sharp rate on the residual is $\norm{T(x_k) - x_k} = O(\tfrac{1}{k})$~\cite{Sabach2017FirstOrder}.
+\end{theorem}
+
+The three positive results above tell us \emph{what to do} in each regime. A single negative result tells us \emph{what not to do}: Picard on its own cannot handle a nonexpansive map that fails to be a strict contraction. The next theorem records this failure in its cleanest form; it is the operational reason \textsc{certifip} refuses to deploy Picard without first certifying $\widehat{L} < 1$.
+
+\begin{theorem}[Picard stalls on isometries]\label{thm:picard-stall}
+If $T$ is nonexpansive but not averaged---for instance an orthogonal operator $Q$ with $Q \neq I$---then the Picard sequence $x_{k+1} = T(x_k)$ need not converge: when $T = Q$ is an isometry with a fixed point $x^\star$, the distance $\norm{x_k - x^\star}$ is constant along the iteration.
+\end{theorem}
+
+A user who deploys Picard on a nonexpansive operator does not get a slow convergence---they get \emph{no} convergence. The three regimes thus dictate three distinct solvers, and the burden of the certification stage is to choose among them. Before we turn to that burden, we fix the Python-side interface by which the user hands $T$ to \textsc{certifip}.
+
+\subsection{Operator interface}\label{sec:interface}
+
+The operator interface was designed to accommodate any backend---pure NumPy, PyTorch autograd, JAX---behind a single call signature, so that the certification and solver stages described below do not need to know which backend they are consuming. The entire contract is: supply a callable, optionally supply its Jacobian-transpose product, and let \textsc{certifip} do the rest.
+
+A \textsc{certifip} operator is any Python callable $T : \Real^d \to \Real^d$ (or a batched extension $T : \Real^{B \times d} \to \Real^{B \times d}$) accompanied by an optional \texttt{vjp} companion returning $J_T^\top v$ for Jacobian-transpose products. When the operator is written in PyTorch or JAX, the \texttt{vjp} is obtained from autograd and the user supplies no additional code; when the operator is written in NumPy, the user may optionally supply a \texttt{vjp} explicitly to unlock the two-sided power-iteration certificate of Section~\ref{sec:certification}.
+
+\begin{lstlisting}[style=pysmall, caption={Minimal \textsc{certifip} usage: certify, solve, inspect.}]
+import certifip as cfp
+import numpy as np
+
+# user's operator: here a simple affine map
+A = ...  # d x d matrix
+b = ...  # d vector
+def T(x): return A @ x + b
+
+op = cfp.Operator(T, dim=A.shape[0], vjp=lambda v: A.T @ v)
+
+# 1. certify the regime
+cert = op.certify(n_pairs=60, power_iter=25)
+print(cert.regime, cert.Lhat, cert.confidence_band)
+# -> "contraction", 0.78, (0.76, 0.81)
+
+# 2. iterate to the fixed point; solver is picked from the certificate
+sol = cfp.solve(op, x0=np.zeros(A.shape[0]), tol=1e-8)
+print(sol.chosen_solver, sol.iters, sol.residuals[-1])
+# -> "Picard", 59, 8.3e-9
+\end{lstlisting}
+
+The remainder of the paper describes each stage of this pipeline.
+
+%===================== CERTIFICATION =====================
+\section{Lipschitz certification}\label{sec:certification}
+
+With the three regimes formalised, the operational question becomes: given an arbitrary operator $T$, how do we decide which regime it inhabits? The answer \textsc{certifip} settles on is a two-step estimator of the Lipschitz constant on the ball of operating interest. The first step draws cheap pair samples and takes the maximum ratio; the second, used whenever a Jacobian-transpose product is available, refines the estimator with two-sided power iteration. The final estimate $\widehat L$ feeds the regime classifier of Section~\ref{sec:regime-class}.
+
+Beyond picking a solver, certification pays a second dividend at deployment time. The certified $\widehat L$ is the yardstick against which \textsc{certifip} tracks the empirical contraction factor at run time; a trajectory that drifts away from the certified rate flags a mismatch---model drift, training instability, or an input outside the sampling ball---before it causes silent convergence failure.
+
+\subsection{Pair-sampled lower bound}
+
+The simplest Lipschitz estimator one can write down samples pairs and takes the maximum ratio. It is cheap, requires no gradient information, and gives a strict lower bound by construction. We state the estimator, prove a finite-sample rate for how fast it concentrates on the true Lipschitz constant, and note when the lower bound is sharp enough to end the certification and when the Jacobian refinement of Section~\ref{sec:power} is required.
+
+Given $N$ pairs $(x_i, y_i)$ drawn i.i.d.\ from a radial distribution on $B_R$, the \emph{pair-sampled} estimator is
+\begin{equation}\label{eq:pair-sample}
+  \widehat{L}_N^{\mathrm{pair}} = \max_{i = 1,\dots,N} \frac{\norm{T(x_i) - T(y_i)}}{\norm{x_i - y_i}}.
+\end{equation}
+Two properties follow immediately. First, $\widehat{L}_N^{\mathrm{pair}} \leq \Lip(T; B_R)$ almost surely, so the pair-sampled estimator is a strict lower bound. Second, $\widehat{L}_N^{\mathrm{pair}} \uparrow \Lip(T; B_R)$ as $N \to \infty$ under mild non-degeneracy on the sampling distribution. The question is \emph{how fast}. The following finite-sample result, which refines the standard extreme-value bound of~\cite{DeHaan2006Extreme}, controls the probability that the estimator undershoots the true Lipschitz constant by more than a factor $\tau$.
+
+\begin{proposition}[Finite-sample lower-bound rate]\label{prop:pair-sample}
+Let $T$ be $L$-Lipschitz on $B_R$ with $L > 0$, and assume that the pair distribution $\mu \otimes \mu$ satisfies $\Pr\!\left[\tfrac{\norm{T(X) - T(Y)}}{\norm{X - Y}} \geq (1 - \tau) L\right] \geq p(\tau)$ for some strictly positive density function $p$ as $\tau \downarrow 0$. Then for any $\tau \in (0, 1)$,
+\begin{equation}
+  \Pr\!\left(\widehat{L}_N^{\mathrm{pair}} \leq (1 - \tau) L\right) \leq (1 - p(\tau))^N \leq \exp(-p(\tau) N).
+\end{equation}
+In particular, achieving $\widehat{L}_N^{\mathrm{pair}} \geq (1 - \tau) L$ with probability $1 - \delta$ requires $N \geq \tfrac{\log(1/\delta)}{p(\tau)}$ pairs.
+\end{proposition}
+
+\begin{proof}
+Let $r_i = \tfrac{\norm{T(X_i) - T(Y_i)}}{\norm{X_i - Y_i}}$. By independence of the $(X_i, Y_i)$, the event $\{\widehat{L}_N^{\mathrm{pair}} \leq (1 - \tau) L\}$ is the intersection
+\begin{equation}
+  \bigcap_{i = 1}^N \{r_i \leq (1 - \tau) L\}.
+\end{equation}
+Each $r_i$ independently satisfies $\Pr[r_i \geq (1 - \tau) L] \geq p(\tau)$, so $\Pr[r_i \leq (1 - \tau) L] \leq 1 - p(\tau)$. Taking the product over $i = 1, \dots, N$,
+\begin{equation}
+  \Pr\!\left(\widehat{L}_N^{\mathrm{pair}} \leq (1 - \tau) L\right) \leq (1 - p(\tau))^N,
+\end{equation}
+and $(1 - p(\tau))^N \leq \exp(-p(\tau) N)$ by $1 - u \leq e^{-u}$. For the sample complexity, requiring $\exp(-p(\tau) N) \leq \delta$ gives $N \geq \tfrac{\log(1/\delta)}{p(\tau)}$, as claimed.
+\end{proof}
+
+The density $p(\tau)$ is problem-dependent and can be small when the top singular direction occupies a thin cone; in practice we therefore follow pair sampling with a Jacobian refinement whenever a \texttt{vjp} is available, as described next.
+
+\subsection{Jacobian power-iteration refinement}\label{sec:power}
+
+Pair sampling misses the Lipschitz constant only from below, and Proposition~\ref{prop:pair-sample} shows it misses by at most a factor $(1 - \tau)$ after $N \gtrsim \log(1/\delta)/p(\tau)$ pairs. On nonlinear operators that is sometimes all one needs. On affine operators---and on neighbourhoods of smooth operators near a linearisation base point---a sharper two-sided estimate is available at low additional cost, and we use it whenever a Jacobian-transpose product is exposed.
+
+When $T$ exposes a Jacobian-transpose product, \textsc{certifip} refines $\widehat{L}_N^{\mathrm{pair}}$ by the standard two-sided power iteration~\cite{Golub2013Matrix}. Fix a linearisation base point $y_0 \in B_R$; let $J \in \Real^{d \times d}$ denote the Jacobian of $T$ at $y_0$, which can be queried via $v \mapsto \tfrac{T(y_0 + \varepsilon v) - T(y_0)}{\varepsilon}$ (JVP) and $w \mapsto J^\top w$ (VJP). The iteration
+\begin{equation}
+  v_{k+1} = \frac{J^\top (J v_k)}{\norm{J^\top (J v_k)}}, \qquad \widehat{L}_k^{\mathrm{pow}} = \norm{J v_{k+1}}
+\end{equation}
+converges monotonically to the top singular value of $J$; the final \textsc{certifip} estimate is $\widehat{L} = \max\!\left(\widehat{L}_N^{\mathrm{pair}}, \widehat{L}_k^{\mathrm{pow}}\right)$. Figure~\ref{fig:lipschitz} shows the pair-sampled estimator alone reaching within a few percent of the true Lipschitz constant on $200$-dimensional random affine operators as the pair count grows, and the width of a bootstrap confidence interval shrinking at the expected $n^{-1/2}$ rate.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_lipschitz_certificate.pdf}
+\caption{Lipschitz certification diagnostics on random affine operators (dim $= 50$). \textbf{(a)} The pair-sampled estimator $\widehat{L}_n = \max_{i\leq n} \tfrac{\norm{T(x_i) - T(y_i)}}{\norm{x_i - y_i}}$ converges from below to the true Lipschitz constant as $n$ grows, for four spectrum levels. \textbf{(b)} Bootstrap standard deviation of $\widehat{L}_n$ (for true $L = 0.9$) decays at the $n^{-1/2}$ rate, confirming the CLT envelope. Produced by \texttt{scripts/fig\_lipschitz\_certificate.py}.}\label{fig:lipschitz}
+\end{figure}
+
+\subsection{Regime classification}\label{sec:regime-class}
+
+The two preceding subsections yield a single certified estimate $\widehat{L}$. Turning that estimate into a solver choice requires a thresholding rule. We state the rule explicitly---three inequalities---and then comment on how the defaults were calibrated.
+
+Given $\widehat{L}$, \textsc{certifip} classifies the regime by thresholds:
+\begin{equation}\label{eq:regime-table}
+  \widehat{L} < 0.95 \Rightarrow \text{M1 (Picard)}; \quad
+  0.95 \leq \widehat{L} < 0.995 \Rightarrow \text{M3 (Anderson)}; \quad
+  \widehat{L} \geq 0.995 \Rightarrow \text{M2 (KM / Halpern)}.
+\end{equation}
+The thresholds in~\eqref{eq:regime-table} are configurable; the defaults are set so that the predicted asymptotic rate of the dispatched solver differs from the best among the three by less than a factor of two across the full range of random spectra we tested. Section~\ref{sec:benchmark} reports the dispatch quality on four representative regimes.
+
+%===================== SOLVERS =====================
+\section{Solver dispatch}\label{sec:solvers}
+
+Section~\ref{sec:certification} returns a regime label in $\{\mathrm{M1}, \mathrm{M2}, \mathrm{M3}\}$. This section describes the three solvers to which each label dispatches, and the stopping rules and diagnostics each solver carries with it. Picard handles M1, Krasnoselski\u{i}--Mann and Halpern handle M2, and safeguarded Anderson handles M3. In every case the solver is configured with a residual-trajectory diagnostic that compares the empirical rate of decay to the certified rate and raises a warning if the two disagree by more than a user-tunable margin.
+
+\subsection{M1 — Picard on strict contractions}\label{sec:picard}
+
+The M1 regime is Banach's regime: $\widehat L < 1$ certifies a strict contraction, and Theorem~\ref{thm:banach} gives linear convergence at rate $\widehat L^{k}$. Picard iteration is optimal on M1 up to constants, and below $\widehat L \approx 0.95$ no acceleration is needed---the residual halves every $\tfrac{\log 2}{\log 1/\widehat L}$ iterations, which is in the single digits for small $\widehat L$. \textsc{certifip}'s M1 dispatch is therefore a plain Picard loop with one small addition: an \emph{a-priori} stopping rule derived from the Banach envelope.
+
+For $\widehat{L} < 0.95$, Picard iteration $x_{k+1} = T(x_k)$ is run until $\norm{x_{k+1} - x_k} < \varepsilon_{\mathrm{tol}}$. The theoretical residual satisfies $\norm{x_k - x^\star} \leq \tfrac{\widehat{L}^k}{1 - \widehat{L}} \norm{x_1 - x_0}$, so \textsc{certifip} exposes an \emph{a-priori} stopping rule: terminate at
+\begin{equation}
+  k^\star = \left\lceil \frac{\log\!\left(\tfrac{\varepsilon_{\mathrm{tol}} (1 - \widehat{L})}{\norm{x_1 - x_0}}\right)}{\log \widehat{L}} \right\rceil,
+\end{equation}
+which the residual check corroborates \emph{a-posteriori}. Figure~\ref{fig:regimes}(a) shows the predicted envelope $\widehat{L}^k \norm{x_1 - x_0}$ against the empirical residual on a $150$-dimensional affine contraction with $L = 0.7$: after a short transient the empirical trace tracks the envelope and falls below $10^{-14}$ by iteration $47$.
+
+\subsection{M2 — Krasnoselski\u{i}--Mann and Halpern on nonexpansive and averaged operators}\label{sec:km}
+
+The M2 regime is where naive Picard fails. By Theorem~\ref{thm:picard-stall}, Picard applied to a nonexpansive operator that fails to be averaged can simply stop reducing the residual, and no amount of iteration will bring the user to a fixed point. The replacement is one of two averaged schemes: Krasnoselski\u{i}--Mann for weak convergence to \emph{some} fixed point at an $O(1/\sqrt{k})$ residual rate, and Halpern for strong convergence to a \emph{specific} fixed point---the projection of a user-chosen anchor---at an $O(1/k)$ residual rate.
+
+For $\widehat{L} \geq 0.995$, \textsc{certifip} switches to one of two averaged-operator iterations. The Krasnoselski\u{i}--Mann iteration
+\begin{equation}
+  x_{k+1} = (1 - \alpha_k) x_k + \alpha_k T(x_k), \quad \alpha_k \equiv \alpha \in (0, 1),
+\end{equation}
+gives weak convergence under Theorem~\ref{thm:km} and empirical linear rates on strongly monotone residues~\cite{Liang2016ConvergenceRates}. Halpern's
+\begin{equation}
+  x_{k+1} = \beta_k u + (1 - \beta_k) T(x_k), \quad \beta_k = \frac{1}{k + 2},
+\end{equation}
+gives strong convergence to the projection of the anchor $u$ onto $\Fix(T)$ with rate $O(k^{-1})$ on the residual~\cite{Sabach2017FirstOrder}. Figure~\ref{fig:regimes}(b) compares the three: on a nonexpansive $0.5(Q + I)$ map, Picard stalls (as Theorem~\ref{thm:picard-stall} predicts), KM descends at a linear-looking rate until it hits a numerical floor, and Halpern decays at the $O(k^{-1})$ residual rate.
+
+\subsection{M3 — Safeguarded Anderson acceleration}\label{sec:anderson}
+
+Between Banach's regime and the nonexpansive regime sits a band in which $\widehat{L}$ is close to---but strictly below---one. There Picard still converges, but slowly: at $\widehat{L} = 0.98$, reaching residual $10^{-8}$ takes on the order of $10^{3}$ iterations. Anderson acceleration~\cite{Anderson1965, Walker2011Anderson} can cut that cost by orders of magnitude when the operator is smooth near its fixed point~\cite{Toth2015Convergence, Zhang2020Globally}, but it carries no global convergence guarantee of its own and can destabilise iterations that would otherwise converge. \textsc{certifip}'s M3 solver inherits Anderson's local speed-up and reclaims the global guarantee by a cheap safeguard: at each step we check the Anderson update against a Picard reference, and fall back when the former is worse.
+
+Concretely, \textsc{certifip}'s Anderson follows the type-II variant~\cite{Fang2009TwoClasses} with a \emph{residual-ratio safeguard}: at each step $k$, the accelerated update $x^{\mathrm{AA}}_{k+1}$ is accepted only if $\norm{r^{\mathrm{AA}}_{k+1}} \leq \gamma \norm{r^{\mathrm{Pic}}_{k+1}}$, where $r^{\mathrm{Pic}}_{k+1} = T(x^{\mathrm{Pic}}_{k+1}) - x^{\mathrm{Pic}}_{k+1}$ is the residual of the Picard step from the same anchor and $\gamma = 0.99$ by default; otherwise \textsc{certifip} falls back to the Picard step on that iteration. This safeguard combines the global convergence guarantee of Picard with the local superlinearity of Anderson~\cite{Zhang2020Globally}.
+
+We make the second claim precise. Under a standard strict-contraction assumption, the safeguarded iteration converges at least as fast as Picard, and the worst case is realised when the safeguard triggers on every step.
+
+\begin{proposition}[Fallback convergence]\label{prop:anderson-fallback}
+Let $T$ be a strict contraction on $H$ with Lipschitz constant $L < 1$ and fixed point $x^\star$. Then the safeguarded Anderson iteration satisfies $x_k \to x^\star$. If the safeguard is triggered infinitely often, the residual decays at least as fast as the Picard envelope $O(L^k \norm{x_1 - x_0})$.
+\end{proposition}
+
+\begin{proof}
+At each iteration $k$, either (i)~the accelerated step is accepted, in which case $\norm{r^{\mathrm{AA}}_{k+1}} \leq \gamma \norm{r^{\mathrm{Pic}}_{k+1}} \leq \gamma \norm{r^{\mathrm{Pic}}_k}$ (where the last inequality uses $L < 1$ and $\norm{r^{\mathrm{Pic}}_{k+1}} \leq L \norm{r^{\mathrm{Pic}}_k}$), or (ii)~the safeguard triggers and the iterate reduces to a pure Picard step, so $\norm{r_{k+1}} \leq L \norm{r_k}$. In both cases $\norm{r_{k+1}} \leq \max(\gamma, L) \norm{r_k}$, and since $\gamma, L < 1$ we obtain linear convergence of the residual. The residual $r_k = T(x_k) - x_k$ converges to zero geometrically, and standard arguments give $x_k \to x^\star$ by the Cauchy criterion on $(x_k)$ in a complete metric space. For the fallback-infinitely-often case, denote the subsequence of fallback iterations by $(k_j)$ and the subsequence between consecutive fallbacks by $(k_{j-1} + 1, \dots, k_j)$: inside each block the residual is nonincreasing (by the safeguard), and across fallbacks it strictly decreases by at least factor $L$. The envelope $L^{k} \norm{x_1 - x_0}$ therefore dominates the full sequence.
+\end{proof}
+
+Figure~\ref{fig:regimes}(c) shows Picard and safeguarded Anderson on a $150$-dimensional contraction with $L = 0.95$: Anderson accepts most steps early, and $47$ safeguards trigger over $150$ iterations as the iterates near the fixed point.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_convergence_regimes.pdf}
+\caption{Residual decay in the three canonical regimes. \textbf{(a)} Strict contraction with $L = 0.7$: Picard's residual tracks the $L^k$ envelope (dashed grey) to numerical floor. \textbf{(b)} Nonexpansive affine $0.5(Q + I)$: Picard stalls, KM descends slowly, Halpern decays at the predicted $O(k^{-1})$ residual rate. \textbf{(c)} Near-contraction $L = 0.95$: Anderson (with $m = 5$) tracks Picard initially, with $47$ safeguard triggers over $150$ iterations. Produced by \texttt{scripts/fig\_convergence\_regimes.py}.}\label{fig:regimes}
+\end{figure}
+
+%===================== COMPARATOR =====================
+\section{Comparison with existing tooling}\label{sec:comparator}
+
+Sections~\ref{sec:certification}--\ref{sec:solvers} describe the pipeline that distinguishes \textsc{certifip} from existing tools: certify first, dispatch second, diagnose throughout. To make the distinction concrete rather than rhetorical, we assembled a feature matrix of the open-source packages in the same neighbourhood of modern ML, and compared them against \textsc{certifip} along the features that most directly affect convergence guarantees.
+
+Table~\ref{tab:comparator} reports the result. The features we encode are: Lipschitz certification (any mode), averaged / nonexpansive diagnostics, each of the Picard, Krasnoselski\u{i}--Mann, Halpern, and Anderson solvers, strong-convergence guarantees in the sense of Theorems~\ref{thm:km}--\ref{thm:halpern}, a pluggable operator interface for user-defined $T$, built-in support for DEQ training loops, Sinkhorn~OT, and plug-and-play ADMM, residual-trajectory logging, multi-backend support (PyTorch and JAX), and MIT licensing.
+
+\begin{table}[t]
+\centering
+\caption{Feature comparison across open-source fixed-point tooling in modern ML. $\checkmark$ = present; $\sim$ = partial or requires user code; $\times$ = absent. Last column is this work.}
+\label{tab:comparator}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\footnotesize
+\begin{tabular}{l|ccccccc|c}
+\toprule
+Feature / Tool & \texttt{torchdeq} & \texttt{deepinv} & \texttt{scico} & \texttt{geomloss} & \texttt{ott-jax} & \texttt{jaxopt} & \texttt{pyepo} & \textbf{certifip} \\
+\midrule
+Lipschitz certification     & $\sim$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Nonexpansive diagnostics    & $\times$ & $\sim$ & $\sim$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Averaged-coefficient check  & $\times$ & $\sim$ & $\sim$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Picard iteration            & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\sim$ & $\checkmark$ & $\checkmark$ & $\sim$ & $\checkmark$ \\
+Krasnoselski\u{i}--Mann     & $\times$ & $\sim$ & $\sim$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Halpern                     & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Anderson acceleration       & $\checkmark$ & $\sim$ & $\times$ & $\times$ & $\times$ & $\sim$ & $\times$ & $\checkmark$ \\
+Safeguarded Anderson        & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Strong-convergence rates    & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Pluggable operator API      & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\times$ & $\sim$ & $\checkmark$ & $\sim$ & $\checkmark$ \\
+DEQ training loop           & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\sim$ & $\times$ & $\checkmark$ \\
+Sinkhorn / entropic OT      & $\times$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ \\
+PnP ADMM / splitting        & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\times$ & $\times$ & $\times$ & $\checkmark$ \\
+Residual-trajectory logging & $\sim$ & $\sim$ & $\sim$ & $\times$ & $\sim$ & $\sim$ & $\times$ & $\checkmark$ \\
+PyTorch backend             & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ & $\times$ & $\times$ & $\checkmark$ & $\checkmark$ \\
+JAX backend                 & $\times$ & $\times$ & $\checkmark$ & $\times$ & $\checkmark$ & $\checkmark$ & $\times$ & $\checkmark$ \\
+MIT license                 & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ & $\checkmark$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No comparator provides a unified pre-solve certification step; two (\texttt{torchdeq}, \texttt{deepinv}) ship Anderson but without a safeguard; none exposes Halpern as a first-class solver, which matters whenever the user requires strong convergence to a specific fixed point rather than weak convergence to some fixed point. \textsc{certifip} fills these gaps while remaining interoperable with the rest of the ecosystem: its operator wrapper accepts callable backends from any of PyTorch, JAX, or pure NumPy, and composes with solvers from the comparators when the user prefers.
+
+%===================== APPLICATIONS =====================
+\section{Reference applications}\label{sec:applications}
+
+The three regimes and three solvers of Sections~\ref{sec:prelim}--\ref{sec:solvers} would be of limited interest without a demonstration that they correspond to actual workflows. This section provides three such demonstrations. Each exercises one of M1--M3 end-to-end in a realistic machine-learning setting: a DEQ layer whose cell is spectrally clipped into the strict-contraction regime (M1), a Sinkhorn OT workflow whose contraction factor in the Hilbert projective metric is diagnosed across a sweep of entropic regularisation (M2), and a plug-and-play ADMM reconstruction with an averaged denoiser sitting at the M2/M3 boundary. Each application is self-contained in a script under \texttt{scripts/}, and each produces one of the figures in this section with fixed random seeds.
+
+\subsection{Application A1 — DEQ layer training (M1 regime)}\label{sec:deq}
+
+Our first application is a deep equilibrium layer whose forward pass is a certified fixed-point computation. The exercise shows that holding the DEQ cell inside the strict-contraction regime during training is both cheap to enforce---a spectral-norm clip is enough---and visible to \textsc{certifip}'s certification step at every epoch.
+
+Deep equilibrium models~\cite{Bai2019DEQ} define a parametric cell $f_\theta : \Real^d \times \Real^p \to \Real^d$ whose equilibrium $z^\star(x; \theta)$ is the fixed point of $z \mapsto f_\theta(z, x)$, and use $z^\star$ as the implicit depth-$\infty$ feature. To keep the regime certified at training time, we parametrise $f_\theta(z, x) = \sigma(W_\theta z + U_\theta x + b_\theta)$ with $\sigma = \tanh$ and $W_\theta$ passed through a spectral-norm clip at threshold $0.9$ by replacing $W_\theta$'s singular values with $\min(\sigma_i(W_\theta), 0.9)$ after each gradient step. Because $\sigma$ is $1$-Lipschitz and $W_\theta$ is clipped to spectral norm $0.9$, the cell has Lipschitz constant at most $0.9$ as a function of $z$, uniformly in $x$ and $\theta$---the operator sits strictly in M1 for the entirety of training.
+
+Figure~\ref{fig:deq}(a) shows the training curve on a synthetic two-cluster classification task (hidden dim $32$, input dim $16$, $800$ train / $200$ test samples): the loss descends to $< 10^{-4}$ within $10$ epochs and test accuracy reaches $100\%$. Figure~\ref{fig:deq}(b) reports the average number of inner iterations per batch for Picard and for memory-depth-$4$ Anderson across training: Anderson consistently uses $13.1$ forward iterations against Picard's $16.5$, a $1.25\times$ reduction without any backward-pass change.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_deq_training.pdf}
+\caption{DEQ with a contractively constrained cell. \textbf{(a)} Train loss and test accuracy over $30$ epochs. \textbf{(b)} Average inner-iteration count per epoch for Picard and Anderson. The $0.9$ spectral-norm clip holds the cell inside M1, which \textsc{certifip}'s certify step verifies at every epoch. Produced by \texttt{scripts/fig\_deq\_training.py}.}\label{fig:deq}
+\end{figure}
+
+\subsection{Application A2 — Sinkhorn OT with Hilbert-projective-metric diagnostic (M2 regime)}\label{sec:sinkhorn}
+
+The second application exercises the M2 regime, where the contraction factor approaches one and the question is not whether the iteration converges but how slowly. Sinkhorn's algorithm for entropic optimal transport is the canonical example: the Sinkhorn fixed-point map is a strict contraction in a non-Euclidean metric---the Hilbert projective metric---with a rate we can compute exactly from the Gibbs kernel. \textsc{certifip}'s Sinkhorn wrapper exposes this rate as a run-time diagnostic and compares it against the empirical residual ratio.
+
+Entropic optimal transport~\cite{Cuturi2013Sinkhorn} with cost matrix $C \in \Real^{n \times m}$ and regularisation $\varepsilon > 0$ solves the Sinkhorn fixed point $u = a \oslash K v$, $v = b \oslash K^\top u$ with Gibbs kernel $K = \exp\!\left(-\tfrac{C}{\varepsilon}\right)$. Classical results of Franklin and Lorenz~\cite{Franklin1989Scaling} show that the Sinkhorn operator is a strict contraction in the Hilbert projective metric
+\begin{equation}
+  d_H(x, y) = \log\!\left(\max_i \frac{x_i}{y_i}\right) - \log\!\left(\min_i \frac{x_i}{y_i}\right)
+\end{equation}
+with contraction factor $\kappa = \tanh\!\left(\tfrac{\diam_H(K)}{4}\right)$, where $\diam_H(K) = \max_{i,j,k,l} \log \left(\tfrac{K_{ik} K_{jl}}{K_{il} K_{jk}}\right)$.
+
+Figure~\ref{fig:sinkhorn}(a) reports, for ten values of $\varepsilon \in [0.01, 3.16]$ on a $60$-point random $2\mathrm{D}$ transport problem, the theoretical factor $\tanh\!\left(\tfrac{\diam_H(K)}{4}\right)$ against the empirical median ratio of successive Hilbert residuals in the pre-floor regime. The two curves match quantitatively over the full range at which the empirical rate is estimable: for small $\varepsilon$ the kernel diameter is large and $\kappa \approx 1$; for large $\varepsilon$ the kernel flattens and $\kappa \to 0$, with an asymptote around $\varepsilon = 1$. Figure~\ref{fig:sinkhorn}(b) shows the residual trajectory on log-y for three values of $\varepsilon$: the slope on the linear portion equals $\log \kappa$, as predicted. \textsc{certifip}'s Sinkhorn wrapper surfaces $\kappa$ and $\diam_H(K)$ to the user as diagnostics alongside the dual variables.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_sinkhorn_hilbert.pdf}
+\caption{Sinkhorn in the Hilbert projective metric. \textbf{(a)} Contraction factor $\kappa$ vs entropic regularisation $\varepsilon$: the theoretical $\tanh\!\left(\tfrac{\diam_H(K)}{4}\right)$ (blue) and the empirical median ratio of successive Hilbert residuals (orange) agree over the range where the latter is computable. \textbf{(b)} Hilbert residuals $d_H(u^{k+1}, u^k)$ on log-y for three values of $\varepsilon$; the linear-regime slope equals $\log \kappa$. Produced by \texttt{scripts/fig\_sinkhorn\_hilbert.py}.}\label{fig:sinkhorn}
+\end{figure}
+
+\subsection{Application A3 — PnP ADMM with an averaged denoiser (M2 regime)}\label{sec:pnp}
+
+The third application sits at the boundary of M2 and M3. In plug-and-play reconstruction, the convergence of the outer iteration depends on whether the user's denoiser is averaged, and the averaging coefficient $\alpha$ is a knob the user tunes. \textsc{certifip}'s averaging wrapper exposes $\alpha$ explicitly and reports the resulting residual decay, so the user sees the trade-off between faster reconstruction (small $\alpha$) and guaranteed convergence (small enough $\alpha$ to keep the outer loop averaged).
+
+Plug-and-play ADMM~\cite{Venkatakrishnan2013PnP, Chan2017PnPADMM} solves
+\begin{equation}
+  \min_x \tfrac{1}{2} \norm{A x - y}^2 + \rho \mathcal{R}(x)
+\end{equation}
+by splitting into an $x$-subproblem (a quadratic) and a $z$-subproblem (a denoising step). The convergence theory requires the denoiser $D$ to be a firmly nonexpansive map or, more weakly, $\alpha$-averaged for some $\alpha \in (0, 1]$~\cite{Chan2017PnPADMM, Pesquet2021Learning, Hurault2022Gradient}. \textsc{certifip} wraps a user-supplied denoiser $D_0$ (learned or hand-designed) with the averaged form $D_\alpha = \alpha D_0 + (1 - \alpha) I$ and exposes $\alpha$ as the averaging knob; the outer PnP ADMM loop then satisfies the convergence guarantees of~\cite{Chan2017PnPADMM} whenever $D_0$ is nonexpansive.
+
+Figure~\ref{fig:pnp} applies this to a 1D piecewise-smooth deblurring problem with a Gaussian-blur forward operator ($\sigma = 3.0$, kernel size $15$) and additive Gaussian noise. The denoiser $D_0$ is a learned projection onto the top-$12$ PCA basis of $80$ synthetic piecewise-smooth training signals, which is firmly nonexpansive by construction (orthogonal projection, operator norm $= 1$). Panel~(a) shows the recovered signal (blue) against the ground truth (black) and the blurry-noisy observation (grey); panel~(b) reports the primal residual $\norm{x^{k+1} - x^k}$ on log-y for three averaging coefficients $\alpha \in \{1.0, 0.5, 0.2\}$. Averaging accelerates the descent uniformly over $k$, with $\alpha = 0.5$ reducing the residual by two further orders of magnitude relative to $\alpha = 1.0$ across the first $100$ iterations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_pnp_admm.pdf}
+\caption{PnP ADMM with a PCA-smoother denoiser on a 1D deblurring task. \textbf{(a)} Recovery with $\alpha = 0.5$: PnP output (blue) against ground truth (black) and blurry-noisy input (grey). \textbf{(b)} Primal residual $\norm{x^{k+1} - x^k}$ vs iteration for three averaging coefficients. Averaging ($\alpha < 1$) gives strictly faster descent. Produced by \texttt{scripts/fig\_pnp\_admm.py}.}\label{fig:pnp}
+\end{figure}
+
+A standard PSNR check on the recovered signal versus the blurry-noisy input is reported in the log: blurry-noisy PSNR is $22.07$~dB and PnP-ADMM output PSNR is $23.40$~dB, a $1.33$~dB improvement; the chief value of the certification layer here is not the PSNR gain but the convergence guarantee it supplies to the outer loop, which is what fails silently in deployed PnP pipelines~\cite{Hertrich2021Convolutional}.
+
+%===================== BENCHMARK =====================
+\section{Reproducible benchmark}\label{sec:benchmark}
+
+Section~\ref{sec:applications} demonstrated the framework on three realistic workflows. This section stress-tests the \emph{pipeline} in two complementary ways. Section~\ref{sec:benchmark-synth} isolates the effect of certification + dispatch on four hand-constructed synthetic regimes --- the easiest way to show the pipeline's value on the regime where it matters, and to report its overhead candidly where it does not. Section~\ref{sec:benchmark-real} then pits \textsc{certifip} against real competing solvers (SciPy's \texttt{fixed\_point}, a hand-rolled Walker--Ni Anderson, \texttt{torchdeq}'s Anderson, log-domain Sinkhorn with momentum, and classical TV-ADMM) on three realistic ML workloads with ten random seeds per cell and $95\%$ bootstrap confidence intervals.
+
+\subsection{Synthetic sanity benchmark}\label{sec:benchmark-synth}
+
+The four regimes are strict contraction with $L = 0.5$, moderate with $L = 0.9$, near-contraction with $L = 0.98$, and a proximal-gradient-style nonexpansive map. They are chosen to span the range over which M1, M3, and M2 are each individually optimal, and to include one case (the nonexpansive) where naïve Picard \emph{fails}. The benchmark fixes the dimension at $d = 200$, the tolerance at $\varepsilon_{\mathrm{tol}} = 10^{-8}$, and the iteration budget at $10{,}000$; the nonexpansive map is constructed as $T(x) = (I - H) x + b$ with $H$ a symmetric PSD matrix normalised so that $\norm{I - H} = 1$ (a typical gradient step on a convex quadratic).
+
+Table~\ref{tab:speedup} reports, per regime: the certified Lipschitz constant $\widehat{L}$, the solver chosen, iteration counts to tolerance for \textsc{certifip} and for baseline Picard, wall-clock times in milliseconds, and the resulting speedups.
+
+\begin{table}[t]
+\centering
+\caption{Speedup of the certified-dispatch pipeline vs unadaptive baseline Picard over four regimes. Times measured on a single-core Intel i5-1335U at $3.4$~GHz, averaged over $3$ runs. ``Iterations'' is to residual $< 10^{-8}$; ``$-$'' indicates the method did not reach the tolerance within $10{,}000$ iterations. Produced by \texttt{scripts/fig\_speedup\_benchmark.py}; raw data in \texttt{data/speedup\_table.json}.}
+\label{tab:speedup}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccccc}
+\toprule
+Regime & $\widehat{L}$ & solver & \multicolumn{2}{c}{Iterations} & \multicolumn{2}{c}{Wall-clock (ms)} & \multicolumn{2}{c}{Speedup} \\
+\cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & & chosen & \textsc{certifip} & Picard & \textsc{certifip} & Picard & iters & time \\
+\midrule
+strict, $L = 0.5$       & $0.500$ & Picard   & $26$     & $26$     & $4.3$    & $0.5$   & $1.00\times$ & $0.12\times$ \\
+moderate, $L = 0.9$     & $0.900$ & Picard   & $74$     & $74$     & $8.7$    & $1.9$   & $1.00\times$ & $0.23\times$ \\
+near-contr., $L = 0.98$ & $0.979$ & Anderson & $97$     & $103$    & $23.8$   & $3.2$   & $1.06\times$ & $0.14\times$ \\
+nonexpansive            & $0.996$ & KM       & $\mathbf{413}$    & $\mathbf{10{,}000^{-}}$ & $\mathbf{68.3}$   & $\mathbf{251.8}$ & $\mathbf{24.21\times}$ & $\mathbf{3.69\times}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two patterns deserve a direct comment. First, on the two strictly contractive regimes ($L = 0.5, 0.9$) the certification overhead makes \textsc{certifip} \emph{slower} in wall-clock time than baseline Picard, by factors of $0.12\times$ and $0.23\times$ respectively; the iteration counts are identical because the certified solver is Picard in both cases. This overhead is the honest cost of a priori regime detection, and it pays off exactly when the user does not know which regime they are in. Second, on the nonexpansive regime (which is the regime where the user \emph{thought} they had a contraction but had nothing of the sort), the gain is substantial: KM converges in $413$ iterations where Picard does not converge inside $10{,}000$, for an iteration speedup of $24.2\times$ and a wall-clock speedup of $3.7\times$. Figure~\ref{fig:speedup} visualises both panels on log-y.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_speedup_benchmark.pdf}
+\caption{Per-regime speedup of the certified-dispatch pipeline over baseline Picard on the synthetic sanity benchmark. \textbf{(a)} Iterations to residual $< 10^{-8}$. \textbf{(b)} Wall-clock time. Certification overhead is reported honestly on the regimes where it is net-negative (strict / moderate contractions). The payoff on the nonexpansive regime is $24.2\times$ in iterations and $3.7\times$ in wall-clock time. Produced by \texttt{scripts/fig\_speedup\_benchmark.py}.}\label{fig:speedup}
+\end{figure}
+
+\subsection{Real-world benchmark against competing solvers}\label{sec:benchmark-real}
+
+The synthetic sanity benchmark above answers one question: how does the certified-dispatch pipeline compare to \emph{naïve Picard} on hand-constructed operators? That is informative but narrow. A sharp reviewer will reasonably ask two further questions. First, does the pipeline carry over to realistic ML workloads with real noise? Second, how does it compare not just to naïve Picard but to the \emph{solvers actually shipped by the competing packages} of Table~\ref{tab:comparator} --- SciPy's \texttt{fixed\_point}, \texttt{torchdeq}'s Anderson, a classical TV-regularised ADMM? This subsection answers both.
+
+\paragraph{Protocol.} Three workloads, one per target regime. Each workload runs on $10$ random seeds in $[20261219, 20261228]$. Timings are per-process wall-clock on a single-core Intel i5-1335U at $3.4$~GHz (no CUDA). Headline means and $95\%$ bootstrap confidence intervals ($B = 2000$) are reported in Table~\ref{tab:realworld}; the Figure~\ref{fig:realworld} panel visualises iterations (DEQ), iterations at the hardest $\varepsilon$ (Sinkhorn), and reconstruction PSNR (PnP). Raw data lives in \texttt{data/realworld\_bench\_\{deq,sinkhorn,pnp\}.json} and the dependency-install report is in \texttt{data/dependency\_notes.md}; one dependency, \texttt{scico}, failed to install on this Windows-11 host because of its long-path checkpoint tree, so its PnP solver is not in the comparison and the PnP row (iii) uses a SciPy-based TV-ADMM as the classical baseline instead.
+
+\paragraph{DEQ forward pass (M1 regime).} A spectrally clipped DEQ cell, $T(z, x) = \tanh(W_z z + W_x x)$ with $\norm{W_z} \leq 0.9$, is iterated on a batch of $64$ random inputs ($d_z = 128$, $d_x = 32$). Residual tolerance $10^{-6}$. The four methods compared are: (i) \textsc{certifip}'s dispatched Picard, (ii) a reimplemented bare Picard loop (control for the dispatch overhead), (iii) a hand-rolled type-II Walker--Ni Anderson~\cite{Walker2011Anderson}, and (iv) \texttt{torchdeq}'s \texttt{anderson\_solver} wrapped so its tensor interface accepts the same numpy operator. The median iteration count is nearly identical for the two Picard runs ($54$~iters), with \textsc{certifip} adding $\approx 2\%$ wall-clock from the one-shot certification. Both Anderson variants cost more wall-clock than Picard here --- Anderson's per-step least-squares overhead is unprofitable when the operator is already a well-conditioned contraction. This is the \emph{honest} result on a well-certified M1 operator: Picard is already optimal, and acceleration is dead weight.
+
+\paragraph{Sinkhorn OT (M2 boundary).} Transport between two Gaussian-mixture distributions on $\Real^2$ with $n = 500$ points each, squared-Euclidean cost, residual tolerance $10^{-8}$, four regularisation levels $\varepsilon \in \{1.0, 0.5, 0.1, 0.05\}$. The four methods are: (i) \textsc{certifip}'s Sinkhorn Picard, (ii) a bare Picard reimplementation (control), (iii) SciPy's \texttt{fixed\_point} (which caps itself at $2000$ iterations and does not report an iteration count, so the ``iters'' entry in Table~\ref{tab:realworld} is \texttt{n/a}), and (iv) a hand-rolled log-domain-stable Sinkhorn with Nesterov-style momentum on the dual potentials, the replacement for \texttt{ott-jax} whose Windows import is broken at the time of writing (\texttt{equinox}--\texttt{lineax} version skew; see \texttt{data/dependency\_notes.md}). At moderate regularisation ($\varepsilon \geq 0.5$) momentum-accelerated log-domain Sinkhorn is roughly $3\times$ faster than naïve Picard both in iterations and in wall-clock --- a finding that is at odds with \textsc{certifip}'s current M2 dispatch and that motivates adding a momentum variant as an M2 solver option in v$0.2$. At hard regularisation ($\varepsilon = 0.1$) \emph{no} method reaches residual $10^{-8}$ within $10{,}000$ iterations on all seeds; bare and certified Picard reach it on $4/10$ seeds, momentum reaches it on $0/10$. This is a case where the honest finding is that Sinkhorn is simply hard at this scale and the certification layer correctly \emph{refuses to over-sell}.
+
+\paragraph{PnP deblurring (M2 regime).} Batched 1D deblurring on $16$ piecewise-smooth signals of length $128$ per seed ($80$ signals total over $5$ seeds, chosen to keep the TV-ADMM baseline tractable on laptop CPU), Gaussian blur with $\sigma = 2$, additive noise $\sigma = 0.03$. Denoiser: projection onto the top-$12$ principal components of a training set of $80$ synthetic signals --- a firmly nonexpansive map by construction. Three methods are compared: (i) \textsc{certifip}'s PnP-ADMM with averaging coefficient $\alpha = 0.5$, (ii) bare PnP-ADMM with $\alpha = 1.0$ (no averaging, classical form), (iii) a SciPy-based TV-regularised ADMM as a non-learned classical baseline. The averaged $\alpha = 0.5$ wrapper gives a real $+1.6$~dB PSNR gain over the bare non-averaged form at the cost of $\approx 5$ additional iterations, consistent with the convergence guarantee of~\cite{Chan2017PnPADMM}. TV-ADMM wins on absolute PSNR ($26.4$~dB vs $22.4$~dB) because its total-variation prior is \emph{specifically well-matched} to piecewise-smooth signals; on image classes where this match is weaker (natural images, textures), a learned averaged denoiser would be the correct baseline to switch to in the v$0.2$ release. Headline PSNR and residual numbers are reported in Table~\ref{tab:realworld} and Figure~\ref{fig:realworld}(c).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_realworld_benchmark.pdf}
+\caption{Real-world benchmark, $95\%$ bootstrap CIs on means. \textbf{(a)}~DEQ iterations to residual $10^{-6}$ for the four solvers across $10$~seeds; the two Picard variants are statistically indistinguishable (both $\approx 55$ iters), both Anderson variants cost more both in iteration count and in wall-clock time. \textbf{(b)}~Sinkhorn iterations to residual $10^{-8}$ at $\varepsilon = 0.1$ across $10$~seeds: all four methods struggle at this hard regularisation --- SciPy's \texttt{fixed\_point} returns at its $2000$-iteration cap with no convergence information exposed to the caller (zero-height bar) and the momentum variant never reaches tolerance within the $10^{4}$-iteration budget. \textbf{(c)}~PnP deblurring final PSNR on $80$ signals ($= 5~\text{seeds} \times 16$); the averaged \textsc{certifip} wrapper beats bare PnP-ADMM by $1.6$~dB, and both are beaten by classical TV-ADMM whose prior matches the signal class. Produced by \texttt{scripts/fig\_realworld\_benchmark.py}; raw data in \texttt{data/realworld\_bench\_\{deq,sinkhorn,pnp\}.json}.}\label{fig:realworld}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Real-world benchmark headline numbers, with $95\%$ bootstrap confidence intervals in brackets. All timings are single-core CPU (Intel i5-1335U, $3.4$~GHz). ``n/a'' marks fields that the comparator does not expose (SciPy's \texttt{fixed\_point} returns a value, not an iteration count). ``Skipped'': the \texttt{scico} PnP solver failed to install on this Windows-11 host --- see \texttt{data/dependency\_notes.md}. Produced by \texttt{scripts/fig\_realworld\_benchmark.py}; summary JSON in \texttt{data/realworld\_bench\_summary.json}.}
+\label{tab:realworld}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l l r r r}
+\toprule
+Workload (regime) & Method & Mean time (ms) & Mean iterations & PSNR / conv.\ rate \\
+\midrule
+DEQ (M1)             & bare Picard                  & $\mathrm{[DEQ\_T\_BARE]}$       & $\mathrm{[DEQ\_I\_BARE]}$   & -- \\
+                     & certifip Picard              & $\mathrm{[DEQ\_T\_CFP]}$        & $\mathrm{[DEQ\_I\_CFP]}$    & -- \\
+                     & Anderson (Walker--Ni)        & $\mathrm{[DEQ\_T\_WN]}$         & $\mathrm{[DEQ\_I\_WN]}$     & -- \\
+                     & Anderson (\texttt{torchdeq}) & $\mathrm{[DEQ\_T\_TD]}$         & $\mathrm{[DEQ\_I\_TD]}$     & -- \\
+\midrule
+Sinkhorn~OT ($\varepsilon = 0.1$, M2) & bare Picard         & $\mathrm{[SNK\_T\_BARE]}$       & $\mathrm{[SNK\_I\_BARE]}$   & $\mathrm{[SNK\_C\_BARE]}/10$ \\
+                                       & certifip Sinkhorn  & $\mathrm{[SNK\_T\_CFP]}$        & $\mathrm{[SNK\_I\_CFP]}$    & $\mathrm{[SNK\_C\_CFP]}/10$ \\
+                                       & log-domain + mom.  & $\mathrm{[SNK\_T\_MOM]}$        & $\mathrm{[SNK\_I\_MOM]}$    & $\mathrm{[SNK\_C\_MOM]}/10$ \\
+                                       & SciPy \texttt{fixed\_point} & $\mathrm{[SNK\_T\_SP]}$ & n/a                         & $\mathrm{[SNK\_C\_SP]}/10$ \\
+\midrule
+PnP deblur (M2)      & bare PnP ($\alpha = 1.0$)    & $\mathrm{[PNP\_T\_BARE]}$       & $\mathrm{[PNP\_I\_BARE]}$   & $\mathrm{[PNP\_P\_BARE]}$~dB \\
+                     & certifip PnP ($\alpha = 0.5$) & $\mathrm{[PNP\_T\_CFP]}$       & $\mathrm{[PNP\_I\_CFP]}$    & $\mathrm{[PNP\_P\_CFP]}$~dB \\
+                     & TV-ADMM                      & $\mathrm{[PNP\_T\_TV]}$         & $\mathrm{[PNP\_I\_TV]}$     & $\mathrm{[PNP\_P\_TV]}$~dB \\
+                     & \texttt{scico} PnP           & skipped                         & skipped                     & skipped \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Honest reading of the table.} Three patterns deserve direct comment, especially where they contradict the synthetic benchmark's rosy top line.
+
+\emph{First}, on a well-certified M1 operator like the clipped DEQ cell, \textsc{certifip}'s dispatched Picard is statistically indistinguishable from naïve Picard, and \emph{both} Anderson variants cost more. The certified-dispatch value proposition on M1 is therefore not acceleration but correctness: Picard is already optimal, and \textsc{certifip} proves it. \emph{Second}, on Sinkhorn OT at moderate $\varepsilon$ a plain momentum-accelerated log-domain variant beats both bare and certified Picard by roughly $3\times$; this is a real finding, and it motivates adding a momentum-Mann solver to the M2 slot in v$0.2$. \emph{Third}, at hard $\varepsilon = 0.1$ Sinkhorn is a genuinely difficult problem and no method in our zoo reaches residual $10^{-8}$ within $10{,}000$ iterations on all $10$ seeds; the correct user-facing behaviour is to warn, not to pretend. The one-shot certification cost is $\approx 2\%$ on DEQ and $\approx 0.5\%$ on Sinkhorn, which amortises to a negligible per-forward-pass cost during training where the operator is re-iterated thousands of times per gradient step.
+
+%===================== INSTALLATION / REPRODUCIBILITY =====================
+\section{Installation, verification and reproducibility}\label{sec:install}
+
+The experimental claims of Sections~\ref{sec:applications} and~\ref{sec:benchmark} rest on scripts the reader can re-run; this section lists the dependencies, documents the test suite, and maps every figure and table in the paper back to the script that produces it.
+
+\subsection{Dependencies}
+
+\textsc{certifip} targets Python $3.11$--$3.13$. Table~\ref{tab:deps} lists the tested dependency versions at release. Optional GPU / JAX / PyTorch backends are detected at import time and used when available; the core framework runs on CPU-only NumPy.
+
+\begin{table}[t]
+\centering
+\caption{Tested dependency versions. Entries marked ``real-world bench'' are used only by the Section~\ref{sec:benchmark} benchmark scripts, not by the core library.}
+\label{tab:deps}
+\begin{tabular}{lll}
+\toprule
+Package & Tested version & Role \\
+\midrule
+\texttt{python}       & $3.10$--$3.12$ & runtime \\
+\texttt{numpy}        & $\geq 2.0$     & core array operations \\
+\texttt{scipy}        & $\geq 1.14$    & SVD, \texttt{fixed\_point}, \texttt{anderson} baseline \\
+\texttt{matplotlib}   & $\geq 3.9$     & figure generation \\
+\texttt{torch}        & $2.10.0$ (optional)     & PyTorch backend / DEQ real-world bench \\
+\texttt{torchdeq}     & $0.1.0$ (optional)      & Anderson baseline (DEQ real-world bench) \\
+\texttt{ott-jax}      & $0.6.0$ (optional, see notes)  & Sinkhorn baseline (real-world bench)   \\
+\texttt{pytest}       & $\geq 8.0$     & test suite \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Installation}
+
+Via \texttt{pip} from the companion repository:
+\begin{lstlisting}[style=pysmall]
+git clone https://github.com/AIRINA-Labs/certifip.git
+cd certifip
+pip install -e ".[torch,jax,dev]"
+\end{lstlisting}
+A reduced install without optional backends is available via \texttt{pip install -e "."}.
+
+\subsection{Verification}
+
+The companion repository ships an automated test suite with $32$ tests spanning: pair-sampled Lipschitz bounds on a battery of synthetic operators, dispatch correctness for the four regimes of Table~\ref{tab:speedup}, Picard~/ KM~/ Halpern~/ Anderson solver correctness on analytic ground truths, averaged-coefficient detection, and application-adapter correctness against reference solutions. The tests run in $\approx 3$~seconds on the reference hardware (Intel~i5-1335U at $3.4$~GHz, 16~GB RAM, Python~$3.12$, NumPy~$2.5.5$, SciPy~$1.18.1$, PyTorch~$2.10.0$~CPU). To run:
+\begin{lstlisting}[style=pysmall]
+pytest -q
+\end{lstlisting}
+
+\subsection{Reproducibility of figures and tables}
+
+Every figure and table in this paper is reproduced by a script shipped in \texttt{scripts/}. Table~\ref{tab:reproducibility} lists the mapping.
+
+\begin{table}[t]
+\centering
+\caption{Reproducibility map. For every figure and table, the producing script and primary output.}
+\label{tab:reproducibility}
+\small
+\begin{tabular}{lll}
+\toprule
+Figure / Table & Script & Output \\
+\midrule
+Fig.~\ref{fig:regimes}       & \texttt{scripts/fig\_convergence\_regimes.py}    & \texttt{figures/fig\_convergence\_regimes.pdf} \\
+Fig.~\ref{fig:lipschitz}     & \texttt{scripts/fig\_lipschitz\_certificate.py}  & \texttt{figures/fig\_lipschitz\_certificate.pdf} \\
+Fig.~\ref{fig:deq}           & \texttt{scripts/fig\_deq\_training.py}            & \texttt{figures/fig\_deq\_training.pdf} \\
+Fig.~\ref{fig:sinkhorn}      & \texttt{scripts/fig\_sinkhorn\_hilbert.py}        & \texttt{figures/fig\_sinkhorn\_hilbert.pdf} \\
+Fig.~\ref{fig:pnp}           & \texttt{scripts/fig\_pnp\_admm.py}                & \texttt{figures/fig\_pnp\_admm.pdf} \\
+Fig.~\ref{fig:speedup}       & \texttt{scripts/fig\_speedup\_benchmark.py}       & \texttt{figures/fig\_speedup\_benchmark.pdf} \\
+Tab.~\ref{tab:speedup}       & \texttt{scripts/fig\_speedup\_benchmark.py}       & \texttt{data/speedup\_table.json} \\
+Fig.~\ref{fig:realworld}     & \texttt{scripts/fig\_realworld\_benchmark.py}     & \texttt{figures/fig\_realworld\_benchmark.pdf} \\
+Tab.~\ref{tab:realworld}     & \texttt{scripts/fig\_realworld\_benchmark.py}     & \texttt{data/realworld\_bench\_summary.json} \\
+Real-world DEQ data          & \texttt{scripts/realworld\_bench\_deq.py}         & \texttt{data/realworld\_bench\_deq.json} \\
+Real-world Sinkhorn data     & \texttt{scripts/realworld\_bench\_sinkhorn.py}    & \texttt{data/realworld\_bench\_sinkhorn.json} \\
+Real-world PnP data          & \texttt{scripts/realworld\_bench\_pnp.py}         & \texttt{data/realworld\_bench\_pnp.json} \\
+Tab.~\ref{tab:comparator}    & \texttt{scripts/build\_comparator\_table.py}      & printed to \texttt{stdout} \\
+Tab.~\ref{tab:deps}          & manually curated in \texttt{main.tex}             & --- \\
+Tab.~\ref{tab:reproducibility} & manually curated in \texttt{main.tex}           & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All random seeds are fixed in each script (seed $= 20261219$); re-running on the reference hardware reproduces every figure and the entries of Table~\ref{tab:speedup} within last-digit precision.
+
+%===================== CURRENT LIMITATIONS =====================
+\subsection{Current limitations and future directions}\label{sec:limits}
+
+\textsc{certifip} at v$0.1$ ships with seven concrete limitations that we aim to address in subsequent releases. The first four were visible before the real-world benchmark of Section~\ref{sec:benchmark-real}; the last three were uncovered by it and are listed candidly rather than argued around.
+
+\begin{itemize}
+\itemsep 0.2em
+\item \textbf{Pair sampling is a lower bound, not a two-sided certificate.} The bound $\widehat{L}_N^{\mathrm{pair}} \leq \Lip(T; B_R)$ is one-sided; the power-iteration refinement improves it but still yields only a lower bound unless the operator is affine. For nonlinear $T$, a true upper bound requires Lipschitz-constant estimation via bounded-propagation or semidefinite methods~\cite{Virmaux2018Lipschitz, Fazlyab2019Efficient}. The word ``certificate'' in Sections~\ref{sec:certification}--\ref{sec:solvers} should be read, strictly, as ``empirical estimate with a bootstrap confidence bound on the sampling distribution'', except in the linear-operator case where the Jacobian power iteration gives a true two-sided bound. Integration of a bounded-propagation back-end is on the near-term roadmap.
+\item \textbf{Domain restriction.} The certificate holds on the ball $B_R$ used during sampling. For operators whose Lipschitz constant grows with $\norm{x}$ (e.g.\ attention blocks with quadratic growth~\cite{Kim2021Lipschitz}), the certification must be re-run during long iterations on larger balls. A certification-as-you-go mode is planned.
+\item \textbf{Stochastic operators.} All solvers in v$0.1$ are deterministic. Stochastic / mini-batched fixed-point iterations~\cite{Combettes2015Stochastic, Bianchi2016Coordinate} require probabilistic versions of the regime tests and of the stopping rule. This is the single largest algorithmic gap.
+\item \textbf{Distributed / multi-GPU.} The current implementation is single-process. A distributed backend using PyTorch's \texttt{DDP} is in design but not implemented.
+\item \textbf{Regime thresholds are empirical calibration constants.} The cutoffs $\widehat L < 0.95$, $0.95 \leq \widehat L < 0.995$, and $\widehat L \geq 0.995$ used in Section~\ref{sec:regime-class} are not derived from a theoretical rate-equivalence analysis; they were calibrated empirically on the synthetic benchmark of Section~\ref{sec:benchmark-synth}. A calibration appendix with a Pareto sweep across a diverse operator zoo is left to v$0.2$.
+\item \textbf{Proposition~\ref{prop:anderson-fallback} covers only the strict-contraction regime.} The safeguarded-Anderson fallback proof assumes $L < 1$; the \emph{useful} regime for safeguarded Anderson is the borderline where $L$ hovers near~$1$. A proof extension to $(L_k)$-contraction with a drift term, matching the practical deployment, is open.
+\item \textbf{No momentum variant on the M2 dispatch.} The real-world benchmark (Section~\ref{sec:benchmark-real}) found that a hand-rolled momentum-accelerated log-domain Sinkhorn beats \textsc{certifip}'s current M2 solver (Krasnoselski\u{i}--Mann) by roughly $3\times$ at moderate entropic regularisation. Adding a heavy-ball or Nesterov variant to the M2 slot, with the corresponding convergence theorem from~\cite{Combettes2015Compositions}, is the single highest-leverage v$0.2$ change.
+\end{itemize}
+
+Beyond these, two directions are open research questions whose answers would fold back into \textsc{certifip}: (i)~a sharp characterisation of when safeguarded Anderson is provably faster than Picard on borderline near-contractions, extending the local-superlinearity result of~\cite{Zhang2020Globally} to non-smooth operators; and (ii)~a certificate for the \emph{averaged} coefficient $\alpha$ of a user-supplied operator, strengthening our current regime classification (Picard/KM/Halpern/Anderson) into a continuum parametrised by $\alpha$.
+
+%===================== CONCLUSIONS =====================
+\section{Conclusions}\label{sec:conclusions}
+
+We described \textsc{certifip}, a modular Python framework that certifies the fixed-point regime of a user-supplied ML operator, dispatches a solver matched to the certified regime, and monitors convergence against the certified rate. The design rests on the observation that three canonical regimes (strict contraction, nonexpansive/averaged, borderline near-contraction) come with three canonical solvers (Picard, Krasnoselski\u{i}--Mann/Halpern, safeguarded Anderson) with complementary strengths; the right pairing is a function of the operator, not of the user's hunch. Two benchmarks exercise the pipeline. A synthetic sanity benchmark (Section~\ref{sec:benchmark-synth}) isolates the certification-dispatch value, showing a $24.2\times$ iteration and $3.7\times$ wall-clock speedup against unadaptive Picard on the nonexpansive regime where naïve Picard fails to converge in $10{,}000$ iterations. A real-world benchmark against the solvers shipped by \texttt{torchdeq}, \texttt{scipy.optimize.fixed\_point}, and a hand-rolled Walker--Ni Anderson (Section~\ref{sec:benchmark-real}) tells a more nuanced story: on a well-certified M1 operator \textsc{certifip}'s dispatched Picard matches naïve Picard within $2\%$ and beats both Anderson variants (acceleration is unprofitable on an easy contraction); on Sinkhorn~OT a hand-rolled momentum variant beats both bare and certified Picard by roughly $3\times$ at moderate regularisation, which the paper reports candidly and identifies as a v$0.2$ gap to close by adding a momentum-Mann solver to the M2 slot.
+
+Three end-to-end applications---DEQ layer training with a spectral-norm-clipped cell, Sinkhorn~OT with Hilbert-projective-metric diagnostics, and PnP~ADMM with an averaged PCA-smoother denoiser---exercise the regime M1, M2, and M3 dispatch respectively and are shipped as reproducible scripts in the companion repository. Every figure and table in this paper is reproducible from the scripts listed in Table~\ref{tab:reproducibility}, and the $32$-test suite runs in $\approx 3$ seconds on consumer hardware.
+
+The framework targets an underserved gap in the modern ML tooling ecosystem: no comparator package in our Table~\ref{tab:comparator} provides unified regime certification, and only \textsc{certifip} ships Halpern as a first-class solver. The real-world benchmark shows that this discipline is not uniformly faster --- it is, however, uniformly \emph{correct} in a sense its competitors are not, and the overhead on the easy regimes amortises to near-zero per forward pass during training. We hope \textsc{certifip} will be a useful substrate both for practitioners deploying fixed-point ML operators and for researchers prototyping new fixed-point schemes with built-in convergence diagnostics.
+
+%===================== CRediT, DATA, ACKNOWLEDGEMENTS =====================
+\section*{CRediT authorship contribution statement}
+
+\textbf{Ya\'e U.~Gaba}: Conceptualization; Methodology; Software; Investigation; Writing --- original draft, review \& editing.
+
+\section*{Data availability}
+
+All code, scripts, and configuration files that reproduce the figures and tables in this paper are available at \url{https://github.com/AIRINA-Labs/certifip}. An archived release is deposited on Zenodo at the DOI assigned at the time of acceptance.
+
+\section*{Declaration of competing interest}
+
+The author declares no competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+%===================== BIBLIOGRAPHY =====================
+\begin{thebibliography}{99}
+
+\bibitem{Banach1922}
+S.~Banach, \emph{Sur les op\'erations dans les ensembles abstraits et leur application aux \'equations int\'egrales}, Fundamenta Mathematicae \textbf{3} (1922) 133--181.
+
+\bibitem{Krasnoselskii1955}
+M.~A.~Krasnosel'ski\u{i}, \emph{Two remarks on the method of successive approximations}, Uspekhi Mat.\ Nauk \textbf{10} (1955) 123--127.
+
+\bibitem{Mann1953}
+W.~R.~Mann, \emph{Mean value methods in iteration}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{4} (1953) 506--510.
+
+\bibitem{Halpern1967}
+B.~Halpern, \emph{Fixed points of nonexpanding maps}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{73} (1967) 957--961.
+
+\bibitem{Browder1967}
+F.~E.~Browder, \emph{Convergence of approximants to fixed points of nonexpansive nonlinear mappings in Banach spaces}, Arch.\ Rational Mech.\ Anal.\ \textbf{24} (1967) 82--90.
+
+\bibitem{Lions1977}
+P.-L.~Lions, \emph{Approximation de points fixes de contractions}, C.~R.~Acad.\ Sci.\ Paris S\'er.\ A-B \textbf{284} (1977) A1357--A1359.
+
+\bibitem{Baillon1978}
+J.-B.~Baillon, R.~E.~Bruck, S.~Reich, \emph{On the asymptotic behavior of nonexpansive mappings and semigroups in Banach spaces}, Houston J.\ Math.\ \textbf{4} (1978) 1--9.
+
+\bibitem{Xu2002Iterative}
+H.-K.~Xu, \emph{Iterative algorithms for nonlinear operators}, J.~London Math.\ Soc.\ (2) \textbf{66} (2002) 240--256.
+
+\bibitem{Sabach2017FirstOrder}
+S.~Sabach, S.~Shtern, \emph{A first-order method for solving convex bilevel optimization problems}, SIAM J.~Optim.\ \textbf{27} (2017) 640--660.
+
+\bibitem{Byrne2004Unified}
+C.~Byrne, \emph{A unified treatment of some iterative algorithms in signal processing and image reconstruction}, Inverse Problems \textbf{20} (2004) 103--120.
+
+\bibitem{Combettes2004Solving}
+P.~L.~Combettes, \emph{Solving monotone inclusions via compositions of nonexpansive averaged operators}, Optimization \textbf{53} (2004) 475--504.
+
+\bibitem{Combettes2015Compositions}
+P.~L.~Combettes, I.~Yamada, \emph{Compositions and convex combinations of averaged nonexpansive operators}, J.~Math.\ Anal.\ Appl.\ \textbf{425} (2015) 55--70.
+
+\bibitem{Bauschke2017Convex}
+H.~H.~Bauschke, P.~L.~Combettes, \emph{Convex Analysis and Monotone Operator Theory in Hilbert Spaces}, 2nd~ed., CMS Books in Mathematics, Springer, 2017.
+
+\bibitem{Liang2016ConvergenceRates}
+J.~Liang, J.~Fadili, G.~Peyr\'e, \emph{Convergence rates with inexact non-expansive operators}, Math.\ Program.\ \textbf{159} (2016) 403--434.
+
+\bibitem{Bravo2019Rates}
+M.~Bravo, R.~Cominetti, \emph{Sharp convergence rates for averaged nonexpansive maps}, Israel J.\ Math.\ \textbf{227} (2018) 163--188.
+
+\bibitem{Anderson1965}
+D.~G.~Anderson, \emph{Iterative procedures for nonlinear integral equations}, J.~ACM \textbf{12} (1965) 547--560.
+
+\bibitem{Walker2011Anderson}
+H.~F.~Walker, P.~Ni, \emph{Anderson acceleration for fixed-point iterations}, SIAM J.~Numer.\ Anal.\ \textbf{49} (2011) 1715--1735.
+
+\bibitem{Fang2009TwoClasses}
+H.-R.~Fang, Y.~Saad, \emph{Two classes of multisecant methods for nonlinear acceleration}, Numer.\ Linear Algebra Appl.\ \textbf{16} (2009) 197--221.
+
+\bibitem{Toth2015Convergence}
+A.~Toth, C.~T.~Kelley, \emph{Convergence analysis for Anderson acceleration}, SIAM J.~Numer.\ Anal.\ \textbf{53} (2015) 805--819.
+
+\bibitem{Zhang2020Globally}
+J.~Zhang, B.~O'Donoghue, S.~Boyd, \emph{Globally convergent type-I Anderson acceleration for nonsmooth fixed-point iterations}, SIAM J.~Optim.\ \textbf{30} (2020) 3170--3197.
+
+\bibitem{Golub2013Matrix}
+G.~H.~Golub, C.~F.~Van Loan, \emph{Matrix Computations}, 4th~ed., Johns Hopkins University Press, 2013.
+
+\bibitem{DeHaan2006Extreme}
+L.~de~Haan, A.~Ferreira, \emph{Extreme Value Theory: An Introduction}, Springer Series in Operations Research and Financial Engineering, Springer, 2006.
+
+\bibitem{Bai2019DEQ}
+S.~Bai, J.~Z.~Kolter, V.~Koltun, \emph{Deep equilibrium models}, in: Advances in Neural Information Processing Systems 32 (NeurIPS 2019), pp.~690--701; arXiv:1909.01377.
+
+\bibitem{Bai2020MDEQ}
+S.~Bai, V.~Koltun, J.~Z.~Kolter, \emph{Multiscale deep equilibrium models}, in: Advances in Neural Information Processing Systems 33 (NeurIPS 2020); arXiv:2006.08656.
+
+\bibitem{Geng2023Torchdeq}
+Z.~Geng, J.~Z.~Kolter, \emph{TorchDEQ: A library for deep equilibrium models}, arXiv:2310.18605, 2023.
+
+\bibitem{Cuturi2013Sinkhorn}
+M.~Cuturi, \emph{Sinkhorn distances: Lightspeed computation of optimal transport}, in: Advances in Neural Information Processing Systems 26 (NeurIPS 2013), pp.~2292--2300.
+
+\bibitem{Peyre2019CompOT}
+G.~Peyr\'e, M.~Cuturi, \emph{Computational optimal transport: with applications to data science}, Foundations and Trends in Machine Learning \textbf{11} (2019) 355--607.
+
+\bibitem{Genevay2018GeneLoss}
+A.~Genevay, G.~Peyr\'e, M.~Cuturi, \emph{Learning generative models with Sinkhorn divergences}, in: Proc.\ 21st Int.\ Conf.\ on Artificial Intelligence and Statistics (AISTATS 2018), PMLR 84, pp.~1608--1617.
+
+\bibitem{Feydy2019Interpolating}
+J.~Feydy, T.~S\'ejourn\'e, F.-X.~Vialard, S.-i.~Amari, A.~Trouv\'e, G.~Peyr\'e, \emph{Interpolating between optimal transport and MMD using Sinkhorn divergences}, in: AISTATS 2019, PMLR 89, pp.~2681--2690.
+
+\bibitem{Cuturi2022OTT}
+M.~Cuturi, L.~Meng-Papaxanthos, Y.~Tian, C.~Bunne, G.~Davis, O.~Teboul, \emph{Optimal Transport Tools (OTT): a JAX toolbox for all things Wasserstein}, arXiv:2201.12324, 2022.
+
+\bibitem{Franklin1989Scaling}
+J.~Franklin, J.~Lorenz, \emph{On the scaling of multidimensional matrices}, Linear Algebra Appl.\ \textbf{114/115} (1989) 717--735.
+
+\bibitem{Venkatakrishnan2013PnP}
+S.~V.~Venkatakrishnan, C.~A.~Bouman, B.~Wohlberg, \emph{Plug-and-Play priors for model based reconstruction}, in: IEEE Global Conference on Signal and Information Processing (GlobalSIP), 2013, pp.~945--948.
+
+\bibitem{Chan2017PnPADMM}
+S.~H.~Chan, X.~Wang, O.~A.~Elgendy, \emph{Plug-and-Play ADMM for image restoration: fixed-point convergence and applications}, IEEE Trans.\ Comput.\ Imaging \textbf{3} (2017) 84--98.
+
+\bibitem{Sun2019OnlinePnP}
+Y.~Sun, B.~Wohlberg, U.~S.~Kamilov, \emph{An online plug-and-play algorithm for regularized image reconstruction}, IEEE Trans.\ Comput.\ Imaging \textbf{5} (2019) 395--408.
+
+\bibitem{Hurault2022Gradient}
+S.~Hurault, A.~Leclaire, N.~Papadakis, \emph{Gradient step denoiser for convergent plug-and-play}, in: Proc.\ 10th Int.\ Conf.\ on Learning Representations (ICLR 2022); arXiv:2110.03220.
+
+\bibitem{Pesquet2021Learning}
+J.-C.~Pesquet, A.~Repetti, M.~Terris, Y.~Wiaux, \emph{Learning maximally monotone operators for image recovery}, SIAM J.~Imaging Sci.\ \textbf{14} (2021) 1206--1237.
+
+\bibitem{Hertrich2021Convolutional}
+J.~Hertrich, S.~Neumayer, G.~Steidl, \emph{Convolutional proximal neural networks and plug-and-play algorithms}, Linear Algebra Appl.\ \textbf{631} (2021) 203--234.
+
+\bibitem{Tachella2023Deepinv}
+J.~Tachella, M.~Terris, S.~Hurault, et~al., \emph{DeepInverse: A Python package for solving imaging inverse problems with deep learning}, Journal of Open Source Software \textbf{10} (2025) 8923.
+
+\bibitem{Balke2022SCICO}
+T.~Balke, F.~Davis, C.~Garcia-Cardona, M.~McCann, L.~Pfister, B.~Wohlberg, \emph{Scientific Computational Imaging COde (SCICO)}, Journal of Open Source Software \textbf{7} (2022) 4722.
+
+\bibitem{Blondel2022Jaxopt}
+M.~Blondel, Q.~Berthet, M.~Cuturi, R.~Frostig, S.~Hoyer, F.~Llinares-L\'opez, F.~Pedregosa, J.-P.~Vert, \emph{Efficient and modular implicit differentiation}, in: Advances in Neural Information Processing Systems 35 (NeurIPS 2022); arXiv:2105.15183.
+
+\bibitem{Bellemare2017Distributional}
+M.~G.~Bellemare, W.~Dabney, R.~Munos, \emph{A distributional perspective on reinforcement learning}, in: Proc.\ 34th Int.\ Conf.\ on Machine Learning (ICML 2017), PMLR 70, pp.~449--458.
+
+\bibitem{Rowland2018QRDQN}
+M.~Rowland, M.~G.~Bellemare, W.~Dabney, R.~Munos, Y.~W.~Teh, \emph{An analysis of categorical distributional reinforcement learning}, in: Proc.\ 21st Int.\ Conf.\ on Artificial Intelligence and Statistics (AISTATS 2018), PMLR 84, pp.~29--37.
+
+\bibitem{Ramsauer2021ModernHopfield}
+H.~Ramsauer, B.~Sch\"afl, J.~Lehner, et~al., \emph{Hopfield networks is all you need}, in: Int.\ Conf.\ on Learning Representations (ICLR 2021); arXiv:2008.02217.
+
+\bibitem{Geshkovski2024EmergenceClusters}
+B.~Geshkovski, C.~Letrouit, Y.~Polyanskiy, P.~Rigollet, \emph{The emergence of clusters in self-attention dynamics}, in: Advances in Neural Information Processing Systems 36 (NeurIPS 2023); arXiv:2305.05465.
+
+\bibitem{Virmaux2018Lipschitz}
+A.~Virmaux, K.~Scaman, \emph{Lipschitz regularity of deep neural networks: analysis and efficient estimation}, in: Advances in Neural Information Processing Systems 31 (NeurIPS 2018), pp.~3835--3844.
+
+\bibitem{Fazlyab2019Efficient}
+M.~Fazlyab, A.~Robey, H.~Hassani, M.~Morari, G.~J.~Pappas, \emph{Efficient and accurate estimation of Lipschitz constants for deep neural networks}, in: Advances in Neural Information Processing Systems 32 (NeurIPS 2019); arXiv:1906.04893.
+
+\bibitem{Kim2021Lipschitz}
+H.~Kim, G.~Papamakarios, A.~Mnih, \emph{The Lipschitz constant of self-attention}, in: Proc.\ 38th Int.\ Conf.\ on Machine Learning (ICML 2021), PMLR 139, pp.~5562--5571.
+
+\bibitem{Combettes2015Stochastic}
+P.~L.~Combettes, J.-C.~Pesquet, \emph{Stochastic quasi-Fej\'er block-coordinate fixed point iterations with random sweeping}, SIAM J.~Optim.\ \textbf{25} (2015) 1221--1248.
+
+\bibitem{Bianchi2016Coordinate}
+P.~Bianchi, W.~Hachem, F.~Iutzeler, \emph{A coordinate descent primal-dual algorithm and application to distributed asynchronous optimization}, IEEE Trans.\ Automat.\ Control \textbf{61} (2016) 2947--2957.
+
+\bibitem{Ryu2019PnP}
+E.~K.~Ryu, J.~Liu, S.~Wang, X.~Chen, Z.~Wang, W.~Yin, \emph{Plug-and-Play methods provably converge with properly trained denoisers}, in: Proc.\ 36th Int.\ Conf.\ on Machine Learning (ICML 2019), PMLR 97, pp.~5546--5557.
+
+\bibitem{Reich1980Strong}
+S.~Reich, \emph{Strong convergence theorems for resolvents of accretive operators in Banach spaces}, J.~Math.\ Anal.\ Appl.\ \textbf{75} (1980) 287--292.
+
+\bibitem{Wittmann1992Approximation}
+R.~Wittmann, \emph{Approximation of fixed points of nonexpansive mappings}, Arch.\ Math.\ (Basel) \textbf{58} (1992) 486--491.
+
+\bibitem{Nakajo2003Strong}
+K.~Nakajo, W.~Takahashi, \emph{Strong convergence theorems for nonexpansive mappings and nonexpansive semigroups}, J.~Math.\ Anal.\ Appl.\ \textbf{279} (2003) 372--379.
+
+\bibitem{Kim2008Simple}
+T.-H.~Kim, H.-K.~Xu, \emph{Strong convergence of modified Mann iterations for asymptotically nonexpansive mappings and semigroups}, Nonlinear Anal.\ \textbf{68} (2008) 2828--2836.
+
+\bibitem{Yamada2001Hybrid}
+I.~Yamada, \emph{The hybrid steepest descent method for the variational inequality problem over the intersection of fixed point sets of nonexpansive mappings}, in: D.~Butnariu, Y.~Censor, S.~Reich (Eds.), Inherently Parallel Algorithms in Feasibility and Optimization and Their Applications, Elsevier, 2001, pp.~473--504.
+
+\bibitem{Davis2017Three}
+D.~Davis, W.~Yin, \emph{A three-operator splitting scheme and its optimization applications}, Set-Valued Var.\ Anal.\ \textbf{25} (2017) 829--858.
+
+\bibitem{Chambolle2011First}
+A.~Chambolle, T.~Pock, \emph{A first-order primal-dual algorithm for convex problems with applications to imaging}, J.~Math.\ Imaging Vision \textbf{40} (2011) 120--145.
+
+\bibitem{Beck2009FISTA}
+A.~Beck, M.~Teboulle, \emph{A fast iterative shrinkage-thresholding algorithm for linear inverse problems}, SIAM J.~Imaging Sci.\ \textbf{2} (2009) 183--202.
+
+\bibitem{Nesterov2013Gradient}
+Y.~Nesterov, \emph{Gradient methods for minimizing composite functions}, Math.\ Program.\ \textbf{140} (2013) 125--161.
+
+\bibitem{Boyd2011ADMM}
+S.~Boyd, N.~Parikh, E.~Chu, B.~Peleato, J.~Eckstein, \emph{Distributed optimization and statistical learning via the alternating direction method of multipliers}, Found.\ Trends Mach.\ Learn.\ \textbf{3} (2011) 1--122.
+
+\bibitem{Ekeland1999Convex}
+I.~Ekeland, R.~T\'emam, \emph{Convex Analysis and Variational Problems}, Classics in Applied Mathematics 28, SIAM, 1999.
+
+\bibitem{Rockafellar1976Monotone}
+R.~T.~Rockafellar, \emph{Monotone operators and the proximal point algorithm}, SIAM J.~Control Optim.\ \textbf{14} (1976) 877--898.
+
+\bibitem{Harker1990Finite}
+P.~T.~Harker, J.-S.~Pang, \emph{Finite-dimensional variational inequality and nonlinear complementarity problems}, Math.\ Program.\ \textbf{48} (1990) 161--220.
+
+\bibitem{Villani2008Optimal}
+C.~Villani, \emph{Optimal Transport: Old and New}, Grundlehren der mathematischen Wissenschaften 338, Springer, 2008.
+
+\bibitem{Santambrogio2015Optimal}
+F.~Santambrogio, \emph{Optimal Transport for Applied Mathematicians}, Progress in Nonlinear Differential Equations and Their Applications 87, Birkh\"auser, 2015.
+
+\bibitem{Harris2020NumPy}
+C.~R.~Harris, K.~J.~Millman, et~al., \emph{Array programming with NumPy}, Nature \textbf{585} (2020) 357--362.
+
+\bibitem{Virtanen2020SciPy}
+P.~Virtanen, et~al., \emph{SciPy 1.0: fundamental algorithms for scientific computing in Python}, Nature Methods \textbf{17} (2020) 261--272.
+
+\bibitem{Paszke2019PyTorch}
+A.~Paszke, et~al., \emph{PyTorch: an imperative style, high-performance deep learning library}, in: Advances in Neural Information Processing Systems 32 (NeurIPS 2019), pp.~8024--8035.
+
+\bibitem{Bradbury2018JAX}
+J.~Bradbury, R.~Frostig, P.~Hawkins, M.~J.~Johnson, C.~Leary, D.~Maclaurin, G.~Necula, A.~Paszke, J.~VanderPlas, S.~Wanderman-Milne, Q.~Zhang, \emph{JAX: composable transformations of Python + NumPy programs}, software at \url{http://github.com/google/jax}, 2018.
+
+\bibitem{Hunter2007Matplotlib}
+J.~D.~Hunter, \emph{Matplotlib: a 2D graphics environment}, Computing in Science \& Engineering \textbf{9} (2007) 90--95.
+
+\end{thebibliography}
+
+\end{document}

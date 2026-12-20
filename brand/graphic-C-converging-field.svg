@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <title>certifip — converging field</title>
+  <desc>Pointillist field of iterate dots on the left of the badge, dissolving in density to a single bright orange fixed-point dot on the right. Navy T-arrow indicates the map.</desc>
+  <rect width="480" height="600" fill="#ffffff"/>
+  <circle cx="240" cy="240" r="204" fill="#ffffff"/>
+  <circle cx="240" cy="240" r="200" fill="none" stroke="#1a2b4a" stroke-width="2.5" opacity="0.55"/>
+  <circle cx="171.4" cy="242.2" r="4.56" fill="#5a4145" opacity="0.52"/>
+  <circle cx="142.1" cy="266.4" r="5.16" fill="#433947" opacity="0.46"/>
+  <circle cx="132.9" cy="197.4" r="5.36" fill="#3c3747" opacity="0.44"/>
+  <circle cx="131.8" cy="268.0" r="5.38" fill="#3b3647" opacity="0.44"/>
+  <circle cx="180.0" cy="264.2" r="4.39" fill="#614445" opacity="0.54"/>
+  <circle cx="98.0" cy="241.2" r="6.12" fill="#202d49" opacity="0.37"/>
+  <circle cx="165.8" cy="213.3" r="4.68" fill="#564045" opacity="0.51"/>
+  <circle cx="293.0" cy="176.4" r="2.43" fill="#ba633f" opacity="0.78"/>
+  <circle cx="194.0" cy="219.6" r="4.12" fill="#6c4844" opacity="0.57"/>
+  <circle cx="98.2" cy="252.9" r="6.12" fill="#202d49" opacity="0.37"/>
+  <circle cx="292.6" cy="179.9" r="2.43" fill="#ba633f" opacity="0.78"/>
+  <circle cx="130.5" cy="271.5" r="5.41" fill="#3a3647" opacity="0.44"/>
+  <circle cx="130.3" cy="197.9" r="5.42" fill="#393647" opacity="0.44"/>
+  <circle cx="166.9" cy="272.4" r="4.65" fill="#564045" opacity="0.51"/>
+  <circle cx="95.3" cy="270.0" r="6.18" fill="#1e2c49" opacity="0.36"/>
+  <circle cx="145.3" cy="235.3" r="5.10" fill="#453a47" opacity="0.47"/>
+  <circle cx="209.1" cy="282.1" r="3.83" fill="#784c43" opacity="0.60"/>
+  <circle cx="235.7" cy="257.1" r="3.35" fill="#8d5342" opacity="0.66"/>
+  <circle cx="102.1" cy="250.9" r="6.03" fill="#232e49" opacity="0.38"/>
+  <circle cx="294.2" cy="198.5" r="2.41" fill="#bb643f" opacity="0.78"/>
+  <circle cx="91.9" cy="273.9" r="6.26" fill="#1b2b49" opacity="0.35"/>
+  <circle cx="110.8" cy="207.0" r="5.84" fill="#2a3048" opacity="0.39"/>
+  <circle cx="300.7" cy="215.8" r="2.32" fill="#c0663e" opacity="0.80"/>
+  <circle cx="254.3" cy="205.3" r="3.03" fill="#9c5941" opacity="0.70"/>
+  <circle cx="105.3" cy="211.3" r="5.96" fill="#262f49" opacity="0.38"/>
+  <circle cx="93.7" cy="270.1" r="6.22" fill="#1c2c49" opacity="0.36"/>
+  <circle cx="106.4" cy="234.8" r="5.93" fill="#272f49" opacity="0.38"/>
+  <circle cx="160.9" cy="228.2" r="4.77" fill="#523e46" opacity="0.50"/>
+  <circle cx="116.4" cy="213.4" r="5.72" fill="#2e3248" opacity="0.41"/>
+  <circle cx="102.3" cy="228.3" r="6.03" fill="#232e49" opacity="0.38"/>
+  <circle cx="178.4" cy="236.9" r="4.42" fill="#604345" opacity="0.54"/>
+  <circle cx="154.8" cy="282.1" r="4.90" fill="#4d3d46" opacity="0.49"/>
+  <circle cx="92.3" cy="208.6" r="6.25" fill="#1b2b49" opacity="0.35"/>
+  <circle cx="236.4" cy="242.3" r="3.33" fill="#8e5442" opacity="0.66"/>
+  <circle cx="299.8" cy="234.3" r="2.33" fill="#c0653e" opacity="0.79"/>
+  <circle cx="90.1" cy="238.0" r="6.30" fill="#1a2b49" opacity="0.35"/>
+  <circle cx="90.1" cy="224.3" r="6.30" fill="#1a2b49" opacity="0.35"/>
+  <circle cx="118.5" cy="277.2" r="5.67" fill="#303248" opacity="0.41"/>
+  <circle cx="227.5" cy="225.5" r="3.49" fill="#865142" opacity="0.64"/>
+  <circle cx="210.0" cy="213.8" r="3.81" fill="#794c43" opacity="0.60"/>
+  <circle cx="97.3" cy="246.5" r="6.14" fill="#1f2d49" opacity="0.37"/>
+  <circle cx="273.0" cy="246.9" r="2.73" fill="#aa5e40" opacity="0.74"/>
+  <circle cx="90.0" cy="214.9" r="6.30" fill="#1a2b49" opacity="0.35"/>
+  <circle cx="93.6" cy="269.4" r="6.22" fill="#1c2b49" opacity="0.36"/>
+  <circle cx="92.3" cy="215.6" r="6.25" fill="#1b2b49" opacity="0.35"/>
+  <circle cx="185.1" cy="185.5" r="4.29" fill="#654544" opacity="0.55"/>
+  <circle cx="236.1" cy="295.0" r="3.34" fill="#8d5442" opacity="0.66"/>
+  <circle cx="90.0" cy="214.7" r="6.30" fill="#1a2b49" opacity="0.35"/>
+  <circle cx="134.4" cy="206.0" r="5.33" fill="#3d3747" opacity="0.44"/>
+  <circle cx="310.2" cy="250.5" r="2.19" fill="#c8683e" opacity="0.82"/>
+  <circle cx="315.0" cy="281.4" r="2.13" fill="#cc6a3d" opacity="0.83"/>
+  <circle cx="157.8" cy="253.9" r="4.84" fill="#4f3e46" opacity="0.49"/>
+  <circle cx="147.1" cy="231.2" r="5.06" fill="#473b46" opacity="0.47"/>
+  <circle cx="300.2" cy="311.7" r="2.33" fill="#c0663e" opacity="0.79"/>
+  <circle cx="221.6" cy="279.4" r="3.60" fill="#824f42" opacity="0.63"/>
+  <circle cx="124.2" cy="240.0" r="5.55" fill="#353448" opacity="0.42"/>
+  <circle cx="207.9" cy="178.5" r="3.85" fill="#774c43" opacity="0.60"/>
+  <circle cx="285.9" cy="317.8" r="2.53" fill="#b5623f" opacity="0.76"/>
+  <circle cx="294.9" cy="270.6" r="2.40" fill="#bc643e" opacity="0.78"/>
+  <circle cx="209.5" cy="251.0" r="3.82" fill="#784c43" opacity="0.60"/>
+  <circle cx="291.9" cy="263.8" r="2.44" fill="#ba633f" opacity="0.78"/>
+  <circle cx="269.4" cy="242.0" r="2.78" fill="#a85d40" opacity="0.73"/>
+  <circle cx="104.5" cy="224.2" r="5.98" fill="#252f49" opacity="0.38"/>
+  <circle cx="327.4" cy="328.3" r="1.99" fill="#d66d3d" opacity="0.85"/>
+  <circle cx="172.8" cy="269.4" r="4.53" fill="#5b4245" opacity="0.53"/>
+  <circle cx="230.1" cy="234.7" r="3.44" fill="#895242" opacity="0.65"/>
+  <circle cx="140.1" cy="196.1" r="5.21" fill="#413947" opacity="0.46"/>
+  <circle cx="227.2" cy="304.6" r="3.50" fill="#865142" opacity="0.64"/>
+  <circle cx="252.2" cy="302.9" r="3.06" fill="#9a5841" opacity="0.69"/>
+  <circle cx="188.5" cy="245.3" r="4.22" fill="#684644" opacity="0.56"/>
+  <circle cx="350" cy="240" r="12" fill="#e8743c"/>
+  <circle cx="350" cy="240" r="20" fill="none" stroke="#e8743c" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="350" cy="240" r="30" fill="none" stroke="#e8743c" stroke-width="0.8" opacity="0.25"/>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="16" font-weight="600" fill="#1a2b4a" letter-spacing="1" text-anchor="middle">
+    <text x="350" y="208">x*</text>
+  </g>
+  <defs><marker id="arrowC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a2b4a"/></marker></defs>
+  <line x1="180" y1="130" x2="325" y2="190" stroke="#1a2b4a" stroke-width="1.6" opacity="0.5" marker-end="url(#arrowC)"/>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="14" fill="#1a2b4a">
+    <text x="246" y="158">T</text>
+  </g>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.6" fill="#1a2b4a" text-anchor="middle">
+    <text x="240" y="520">certifip</text>
+  </g>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#4a5a76" letter-spacing="3" text-anchor="middle">
+    <text x="240" y="560">THE  POINT  WHERE  x  =  T(x)</text>
+  </g>
+</svg>

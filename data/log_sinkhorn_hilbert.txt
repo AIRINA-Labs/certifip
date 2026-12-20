@@ -1,0 +1,14 @@
+eps=0.010  diam_H=203.801  kappa_th=1.0000  kappa_emp=0.9866
+eps=0.019  diam_H=107.505  kappa_th=1.0000  kappa_emp=0.9519
+eps=0.036  diam_H=56.709  kappa_th=1.0000  kappa_emp=0.9155
+eps=0.068  diam_H=29.914  kappa_th=1.0000  kappa_emp=0.8234
+eps=0.129  diam_H=15.780  kappa_th=0.9993  kappa_emp=0.6143
+eps=0.245  diam_H=8.324  kappa_th=0.9693  kappa_emp=0.3103
+eps=0.464  diam_H=4.391  kappa_th=0.7997  kappa_emp=0.1008
+eps=0.880  diam_H=2.316  kappa_th=0.5220  kappa_emp=0.0275
+eps=1.668  diam_H=1.222  kappa_th=0.2963  kappa_emp=nan
+eps=3.162  diam_H=0.644  kappa_th=0.1597  kappa_emp=nan
+=== fig_sinkhorn_hilbert ===
+eps grid: [np.float64(0.01), np.float64(0.019), np.float64(0.0359), np.float64(0.0681), np.float64(0.1292), np.float64(0.2448), np.float64(0.4642), np.float64(0.8799), np.float64(1.6681), np.float64(3.1623)]
+kappa theoretical: [1.0, 1.0, 1.0, 1.0, 0.9993, 0.9693, 0.7997, 0.522, 0.2963, 0.1597]
+kappa empirical  : [0.9865945974498036, 0.9519049660633375, 0.9155021359155212, 0.8234078754642528, 0.6142903815868546, 0.3103017290836364, 0.10078908830735231, 0.027511582633462386, nan, nan]

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200">
+  <title>certifip — concept 03 — geometric sans + fixed-point dot</title>
+  <desc>Inter medium wordmark, navy body, trailing orange dot that reads as "the fixed point". Highest-accepting direction.</desc>
+  <rect width="720" height="200" fill="#ffffff"/>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" font-size="104" font-weight="500" letter-spacing="-5" fill="#1a2b4a">
+    <text x="60" y="124">certifip</text>
+  </g>
+  <circle cx="440" cy="116" r="11" fill="#e8743c"/>
+  <g font-family="Inter, Helvetica, sans-serif" font-size="18" fill="#6b7a95" letter-spacing="0.8">
+    <text x="62" y="160">x = T(x). certified, iterated, diagnosed.</text>
+  </g>
+</svg>

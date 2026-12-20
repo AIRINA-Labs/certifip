@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200">
+  <title>certifip — concept 02 — editorial serif</title>
+  <desc>Fraunces-style serif wordmark, all-lowercase, navy with a single orange em-dash flourish. Academic / editorial register.</desc>
+  <rect width="720" height="200" fill="#fdfbf6"/>
+  <g font-family="Fraunces, Playfair Display, Georgia, serif" font-size="108" font-weight="500" font-style="italic" fill="#1a2b4a">
+    <text x="60" y="124">certifip</text>
+  </g>
+  <g font-family="Fraunces, Georgia, serif" font-size="36" fill="#e8743c">
+    <text x="430" y="92">—</text>
+  </g>
+  <g font-family="Inter, Helvetica, sans-serif" font-size="16" fill="#4a5a76" letter-spacing="3.6">
+    <text x="62" y="160">A  P Y T H O N  F R A M E W O R K</text>
+  </g>
+</svg>

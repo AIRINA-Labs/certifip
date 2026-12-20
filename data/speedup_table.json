@@ -1,0 +1,50 @@
+[
+  {
+    "regime": "strict contraction, $L=0.5$",
+    "Lhat": 0.4996851761039057,
+    "chosen": "Picard",
+    "certifip_iters": 26,
+    "baseline_iters": 26,
+    "certifip_ms": 5.683099996531382,
+    "baseline_ms": 1.0731999936979264,
+    "speedup_iters": 1.0,
+    "speedup_ms": 0.18884059656753222,
+    "safeguards": 0
+  },
+  {
+    "regime": "moderate, $L=0.9$",
+    "Lhat": 0.8995262444881347,
+    "chosen": "Picard",
+    "certifip_iters": 74,
+    "baseline_iters": 74,
+    "certifip_ms": 5.556699994485825,
+    "baseline_ms": 1.7447000136598945,
+    "speedup_iters": 1.0,
+    "speedup_ms": 0.3139813226179643,
+    "safeguards": 0
+  },
+  {
+    "regime": "near-contraction, $L=0.98$",
+    "Lhat": 0.9793237088328957,
+    "chosen": "Anderson",
+    "certifip_iters": 97,
+    "baseline_iters": 103,
+    "certifip_ms": 20.774400036316365,
+    "baseline_ms": 2.2979000059422106,
+    "speedup_iters": 1.0618556701030928,
+    "speedup_ms": 0.11061209959975649,
+    "safeguards": 77
+  },
+  {
+    "regime": "nonexpansive affine",
+    "Lhat": 0.9920017293648598,
+    "chosen": "Anderson",
+    "certifip_iters": 413,
+    "baseline_iters": 10000,
+    "certifip_ms": 68.27690004138276,
+    "baseline_ms": 251.83100000140257,
+    "speedup_iters": 24.213075060532688,
+    "speedup_ms": 3.6883777653755123,
+    "safeguards": 21
+  }
+]

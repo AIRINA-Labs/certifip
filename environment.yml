@@ -1,0 +1,19 @@
+name: certifip
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - numpy>=1.24
+  - scipy>=1.11
+  - matplotlib>=3.7
+  - pytest>=7.4
+  - pytest-cov>=4.1
+  - mypy>=1.8
+  - ruff>=0.4
+  - jupyter
+  - pip:
+      - hypothesis>=6.90
+      - mkdocs-material>=9.4
+      - mkdocstrings[python]>=0.24
+      - -e .

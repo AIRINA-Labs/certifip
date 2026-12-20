@@ -1,0 +1,167 @@
+[
+  {
+    "workload": "DEQ",
+    "method": "bare_picard",
+    "n_runs": 10,
+    "mean_time_s": 0.025822549997246824,
+    "time_ci": [
+      0.0239612094979384,
+      0.028012245249337864
+    ],
+    "mean_iters": 54.6,
+    "iters_ci": [
+      53.4,
+      56.0
+    ]
+  },
+  {
+    "workload": "DEQ",
+    "method": "certifip_picard",
+    "n_runs": 10,
+    "mean_time_s": 0.025797890007379465,
+    "time_ci": [
+      0.02502971826084831,
+      0.026499838505988006
+    ],
+    "mean_iters": 54.6,
+    "iters_ci": [
+      53.4,
+      56.0
+    ]
+  },
+  {
+    "workload": "DEQ",
+    "method": "hand_anderson",
+    "n_runs": 10,
+    "mean_time_s": 0.08606948000087869,
+    "time_ci": [
+      0.08207108575166784,
+      0.08982927675024258
+    ],
+    "mean_iters": 51.1,
+    "iters_ci": [
+      50.3,
+      51.9
+    ]
+  },
+  {
+    "workload": "DEQ",
+    "method": "torchdeq_anderson",
+    "n_runs": 10,
+    "mean_time_s": 0.321009530001902,
+    "time_ci": [
+      0.310399195751379,
+      0.3324399219970655
+    ],
+    "mean_iters": 105.4,
+    "iters_ci": [
+      103.1975,
+      108.0
+    ]
+  },
+  {
+    "workload": "Sinkhorn (eps=0.1)",
+    "method": "bare_picard",
+    "n_runs": 10,
+    "mean_time_s": 1.513895149997552,
+    "time_ci": [
+      1.2829241837490555,
+      1.7656240905004232
+    ],
+    "mean_iters": 8830.7,
+    "iters_ci": [
+      7752.490000000001,
+      9806.5
+    ]
+  },
+  {
+    "workload": "Sinkhorn (eps=0.1)",
+    "method": "certifip_sinkhorn",
+    "n_runs": 10,
+    "mean_time_s": 1.4845207900012611,
+    "time_ci": [
+      1.2860764335007118,
+      1.6811373539966008
+    ],
+    "mean_iters": 8830.7,
+    "iters_ci": [
+      7752.490000000001,
+      9806.5
+    ]
+  },
+  {
+    "workload": "Sinkhorn (eps=0.1)",
+    "method": "momentum_sinkhorn",
+    "n_runs": 10,
+    "mean_time_s": 1.7908061000023736,
+    "time_ci": [
+      1.5588113870044615,
+      2.0809097100049256
+    ],
+    "mean_iters": 10000.0,
+    "iters_ci": [
+      10000.0,
+      10000.0
+    ]
+  },
+  {
+    "workload": "PnP deblur",
+    "method": "bare_pnp_alpha_1.0",
+    "n_runs": 80,
+    "mean_time_s": 0.636204653749519,
+    "time_ci": [
+      0.5844086543124195,
+      0.6997783166888529
+    ],
+    "mean_iters": 28.675,
+    "iters_ci": [
+      28.3746875,
+      28.975
+    ],
+    "mean_psnr_db": 20.792723483479456,
+    "psnr_ci": [
+      20.26811722240224,
+      21.312936371231462
+    ]
+  },
+  {
+    "workload": "PnP deblur",
+    "method": "certifip_pnp_alpha_0.5",
+    "n_runs": 80,
+    "mean_time_s": 0.722769636248995,
+    "time_ci": [
+      0.6689414500608474,
+      0.7851765214959778
+    ],
+    "mean_iters": 33.9875,
+    "iters_ci": [
+      33.525,
+      34.4128125
+    ],
+    "mean_psnr_db": 22.412967628061928,
+    "psnr_ci": [
+      21.934212643979222,
+      22.905646354696326
+    ]
+  },
+  {
+    "workload": "PnP deblur",
+    "method": "tv_admm",
+    "n_runs": 80,
+    "mean_time_s": 3.1901526524987274,
+    "time_ci": [
+      3.0305101486244985,
+      3.4143746613092754
+    ],
+    "mean_iters": 150.0,
+    "iters_ci": [
+      150.0,
+      150.0
+    ],
+    "mean_psnr_db": 26.356962763254085,
+    "psnr_ci": [
+      25.911908232987866,
+      26.80198536385662
+    ]
+  }
+]

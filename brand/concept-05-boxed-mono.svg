@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200">
+  <title>certifip — concept 05 — boxed mono / terminal</title>
+  <desc>Terminal-prompt aesthetic: wordmark enclosed in a thin navy outline box with a leading orange prompt caret. Favicon-friendly.</desc>
+  <rect width="720" height="200" fill="#ffffff"/>
+  <rect x="48" y="48" width="624" height="104" fill="none" stroke="#1a2b4a" stroke-width="2.5"/>
+  <g font-family="JetBrains Mono, IBM Plex Mono, Consolas, monospace" font-size="68" font-weight="600" letter-spacing="-1" fill="#1a2b4a">
+    <text x="84" y="123"><tspan fill="#e8743c">&#187;</tspan> certifip</text>
+  </g>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="15" fill="#6b7a95" letter-spacing="1.2">
+    <text x="48" y="180">v0.1.0  ·  MIT  ·  AIRINA Labs</text>
+  </g>
+</svg>

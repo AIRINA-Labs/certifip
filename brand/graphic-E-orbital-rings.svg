@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <title>certifip — orbital rings</title>
+  <desc>Concentric arc rings in navy of geometrically decreasing radius, each carrying an iterate dot. The innermost dot is orange: the fixed point. Reads as a visualisation of geometric contraction.</desc>
+  <rect width="480" height="600" fill="#ffffff"/>
+  <circle cx="240" cy="240" r="204" fill="#ffffff"/>
+  <circle cx="240" cy="240" r="200" fill="none" stroke="#1a2b4a" stroke-width="2.5" opacity="0.55"/>
+  <path d="M 80.3,181.9 A 170,170 0 1 1 399.7,298.1" fill="none" stroke="#1a2b4a" stroke-width="2.20" opacity="0.90" stroke-linecap="round"/>
+  <circle cx="399.7" cy="298.1" r="3.50" fill="#1a2b4a" opacity="0.95"/>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#1a2b4a" opacity="0.75">
+    <text x="409.7" y="302.1">x<tspan font-size="8" baseline-shift="-25%">0</tspan></text>
+  </g>
+  <path d="M 113.1,193.8 A 135,135 0 1 1 366.9,286.2" fill="none" stroke="#373548" stroke-width="2.09" opacity="0.82" stroke-linecap="round"/>
+  <circle cx="366.9" cy="286.2" r="3.86" fill="#373548" opacity="0.95"/>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#373548" opacity="0.75">
+    <text x="376.9" y="290.2">x<tspan font-size="8" baseline-shift="-25%">1</tspan></text>
+  </g>
+  <path d="M 139.5,203.4 A 107,107 0 1 1 340.5,276.6" fill="none" stroke="#543f46" stroke-width="1.97" opacity="0.74" stroke-linecap="round"/>
+  <circle cx="340.5" cy="276.6" r="4.21" fill="#543f46" opacity="0.95"/>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#543f46" opacity="0.75">
+    <text x="350.5" y="280.6">x<tspan font-size="8" baseline-shift="-25%">2</tspan></text>
+  </g>
+  <path d="M 160.1,210.9 A 85,85 0 1 1 319.9,269.1" fill="none" stroke="#724a44" stroke-width="1.86" opacity="0.66" stroke-linecap="round"/>
+  <circle cx="319.9" cy="269.1" r="4.57" fill="#724a44" opacity="0.95"/>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#724a44" opacity="0.75">
+    <text x="329.9" y="273.1">x<tspan font-size="8" baseline-shift="-25%">3</tspan></text>
+  </g>
+  <path d="M 177.0,217.1 A 67,67 0 1 1 303.0,262.9" fill="none" stroke="#8f5442" stroke-width="1.74" opacity="0.59" stroke-linecap="round"/>
+  <circle cx="303.0" cy="262.9" r="4.93" fill="#8f5442" opacity="0.95"/>
+  <path d="M 190.2,221.9 A 53,53 0 1 1 289.8,258.1" fill="none" stroke="#ad5f40" stroke-width="1.63" opacity="0.51" stroke-linecap="round"/>
+  <circle cx="289.8" cy="258.1" r="5.29" fill="#ad5f40" opacity="0.95"/>
+  <path d="M 200.5,225.6 A 42,42 0 1 1 279.5,254.4" fill="none" stroke="#ca693e" stroke-width="1.51" opacity="0.43" stroke-linecap="round"/>
+  <circle cx="279.5" cy="254.4" r="5.64" fill="#ca693e" opacity="0.95"/>
+  <path d="M 209.0,228.7 A 33,33 0 1 1 271.0,251.3" fill="none" stroke="#e8743c" stroke-width="1.40" opacity="0.35" stroke-linecap="round"/>
+  <circle cx="271.0" cy="251.3" r="6.00" fill="#e8743c" opacity="0.95"/>
+  <circle cx="240" cy="240" r="10" fill="#e8743c"/>
+  <circle cx="240" cy="240" r="16" fill="none" stroke="#e8743c" stroke-width="1.4" opacity="0.5"/>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="600" fill="#e8743c">
+    <text x="230" y="220">x*</text>
+  </g>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#4a5a76">
+    <text x="280" y="395">||x<tspan font-size="8" baseline-shift="-25%">k</tspan> &#8722; x*|| &#8804; L<tspan font-size="8" baseline-shift="30%">k</tspan> ||x<tspan font-size="8" baseline-shift="-25%">0</tspan> &#8722; x*||</text>
+  </g>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.6" fill="#1a2b4a" text-anchor="middle">
+    <text x="240" y="520">certifip</text>
+  </g>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#4a5a76" letter-spacing="3" text-anchor="middle">
+    <text x="240" y="560">GEOMETRIC  CONTRACTION,  CERTIFIED</text>
+  </g>
+</svg>

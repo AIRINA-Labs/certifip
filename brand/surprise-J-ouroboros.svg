@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600">
+  <title>certifip — ouroboros</title>
+  <desc>An arrow curved into a near-closed circle: x goes to T(x) goes to T(T(x)) and so on, returning to x. The orange dot at the almost-junction is the fixed point where the sequence terminates.</desc>
+  <rect width="480" height="600" fill="#ffffff"/>
+  <circle cx="240" cy="240" r="204" fill="#ffffff"/>
+  <circle cx="240" cy="240" r="200" fill="none" stroke="#1a2b4a" stroke-width="2.5" opacity="0.55"/>
+  <defs>
+    <marker id="ahJ" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#1a2b4a"/>
+    </marker>
+  </defs>
+  <path d="M 349.4,284.2 A 118,118 0 1 1 349.4,195.8" fill="none" stroke="#1a2b4a" stroke-width="14" stroke-linecap="round" marker-end="url(#ahJ)"/>
+  <circle cx="358.0" cy="240.0" r="15" fill="#e8743c"/>
+  <circle cx="358.0" cy="240.0" r="24" fill="none" stroke="#e8743c" stroke-width="1.8" opacity="0.5"/>
+  <circle cx="358.0" cy="240.0" r="34" fill="none" stroke="#e8743c" stroke-width="1" opacity="0.28"/>
+  <g font-family="Fraunces, Georgia, serif" font-size="22" font-style="italic" font-weight="500" fill="#4a5a76" text-anchor="middle">
+    <text x="240.0" y="392.0">T</text>
+  </g>
+  <g font-family="Fraunces, Georgia, serif" font-size="22" font-style="italic" font-weight="500" fill="#4a5a76" text-anchor="middle">
+    <text x="113.6" y="173.0">T²</text>
+  </g>
+  <g font-family="Fraunces, Georgia, serif" font-size="22" font-style="italic" font-weight="500" fill="#4a5a76" text-anchor="middle">
+    <text x="366.4" y="173.0">T³</text>
+  </g>
+  <g font-family="Fraunces, Georgia, serif" font-size="26" font-style="italic" font-weight="600" fill="#e8743c">
+    <text x="380.0" y="250.0">x</text>
+  </g>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="700" letter-spacing="-1.6" fill="#1a2b4a" text-anchor="middle">
+    <text x="240" y="520">certifip</text>
+  </g>
+  <g font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#4a5a76" letter-spacing="3" text-anchor="middle">
+    <text x="240" y="560">T  LOOPS  BACK  TO  x</text>
+  </g>
+</svg>

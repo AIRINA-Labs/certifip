@@ -1,0 +1,92 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "certifip"
+version = "0.1.0"
+description = "Certified fixed-point iteration for machine-learning models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Yaé Ulrich Gaba" }]
+keywords = [
+    "fixed-point theory",
+    "nonexpansive operators",
+    "averaged operators",
+    "deep equilibrium models",
+    "sinkhorn",
+    "plug-and-play",
+    "anderson acceleration",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.1"]
+jax = ["jax>=0.4.20", "jaxlib>=0.4.20"]
+plot = ["matplotlib>=3.7"]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.4",
+    "mypy>=1.8",
+    "hypothesis>=6.90",
+]
+docs = [
+    "mkdocs>=1.5",
+    "mkdocs-material>=9.4",
+    "mkdocstrings[python]>=0.24",
+]
+
+[project.urls]
+Homepage = "https://github.com/AIRINA-Labs/certifip"
+Repository = "https://github.com/AIRINA-Labs/certifip"
+Paper = "https://doi.org/10.1016/j.cpc.2027.XXXXXX"
+Issues = "https://github.com/AIRINA-Labs/certifip/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/certifip"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+testpaths = ["tests"]
+filterwarnings = ["error", "ignore::DeprecationWarning:.*torch.*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "B", "UP", "SIM", "PL"]
+ignore = ["PLR0913", "PLR2004", "PLR0915"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004", "N802"]
+"scripts/**" = ["E402", "PLR0915"]
+"examples/**" = ["E402", "PLR0915"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = ["scipy.*", "matplotlib.*", "torch.*"]
+ignore_missing_imports = true

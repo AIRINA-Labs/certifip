@@ -1,0 +1,2962 @@
+[
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 0,
+    "time_s": 0.36542990000452846,
+    "iters": 32,
+    "converged": true,
+    "final_res": 9.622799082585395e-07,
+    "psnr_db": 20.566753370665317
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 0,
+    "time_s": 0.3416938000009395,
+    "iters": 28,
+    "converged": true,
+    "final_res": 8.950620041834132e-07,
+    "psnr_db": 19.570402513888013
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 0,
+    "time_s": 1.8134123999916483,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0013950409186802406,
+    "psnr_db": 23.411443882048587
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 0,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 1,
+    "time_s": 0.4100680999981705,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.156453818967728e-07,
+    "psnr_db": 23.254758399992834
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 1,
+    "time_s": 0.29987879999680445,
+    "iters": 25,
+    "converged": true,
+    "final_res": 6.986382295517921e-07,
+    "psnr_db": 21.716217177503484
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 1,
+    "time_s": 2.849734499992337,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0011244451164085835,
+    "psnr_db": 26.874399754043175
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 1,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 2,
+    "time_s": 0.9771517000044696,
+    "iters": 36,
+    "converged": true,
+    "final_res": 8.169565329271309e-07,
+    "psnr_db": 22.155275233026337
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 2,
+    "time_s": 0.4351734000083525,
+    "iters": 30,
+    "converged": true,
+    "final_res": 6.849567332053363e-07,
+    "psnr_db": 20.0911071410885
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 2,
+    "time_s": 3.075347400008468,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0035278228039498346,
+    "psnr_db": 28.123935109348217
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 2,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 3,
+    "time_s": 0.6380621999851428,
+    "iters": 34,
+    "converged": true,
+    "final_res": 8.204202536496695e-07,
+    "psnr_db": 23.230152788280666
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 3,
+    "time_s": 0.5415820999769494,
+    "iters": 28,
+    "converged": true,
+    "final_res": 7.828284750415607e-07,
+    "psnr_db": 21.379170720817747
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 3,
+    "time_s": 2.8136202999739908,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0017320098904600098,
+    "psnr_db": 30.904578678101828
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 3,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 4,
+    "time_s": 0.6711132999917027,
+    "iters": 34,
+    "converged": true,
+    "final_res": 8.339424978922774e-07,
+    "psnr_db": 22.338953078971343
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 4,
+    "time_s": 0.47771259999717586,
+    "iters": 28,
+    "converged": true,
+    "final_res": 8.180432967638696e-07,
+    "psnr_db": 20.82808656647309
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 4,
+    "time_s": 2.9484325000084937,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0005723177605028396,
+    "psnr_db": 28.78353592833364
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 4,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 5,
+    "time_s": 0.6393541999859735,
+    "iters": 34,
+    "converged": true,
+    "final_res": 9.55587626102162e-07,
+    "psnr_db": 24.36014149587189
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 5,
+    "time_s": 0.5102270999923348,
+    "iters": 29,
+    "converged": true,
+    "final_res": 6.303473655539311e-07,
+    "psnr_db": 23.192646433119656
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 5,
+    "time_s": 3.07982610000181,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.001271086348747605,
+    "psnr_db": 27.85804973042472
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 5,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 6,
+    "time_s": 0.548360299988417,
+    "iters": 31,
+    "converged": true,
+    "final_res": 7.013171437211561e-07,
+    "psnr_db": 21.930737750830417
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 6,
+    "time_s": 0.6779453000053763,
+    "iters": 27,
+    "converged": true,
+    "final_res": 6.640983909352055e-07,
+    "psnr_db": 20.73283340113192
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 6,
+    "time_s": 3.097975000011502,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0012295520047332898,
+    "psnr_db": 23.071063721630072
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 6,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 7,
+    "time_s": 0.6198249000008218,
+    "iters": 35,
+    "converged": true,
+    "final_res": 9.449985925273714e-07,
+    "psnr_db": 23.984693338026318
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 7,
+    "time_s": 0.5417297999956645,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.464779795595548e-07,
+    "psnr_db": 22.22778773242116
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 7,
+    "time_s": 2.8323105000017677,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0007798174794864461,
+    "psnr_db": 27.239726727780997
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 7,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 8,
+    "time_s": 0.5726308999874163,
+    "iters": 35,
+    "converged": true,
+    "final_res": 6.90151925620495e-07,
+    "psnr_db": 19.18954759855867
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 8,
+    "time_s": 0.5832075999933295,
+    "iters": 29,
+    "converged": true,
+    "final_res": 6.232449797533446e-07,
+    "psnr_db": 16.822369370248936
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 8,
+    "time_s": 3.0062251999916043,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.00271811220559107,
+    "psnr_db": 25.797433535945842
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 8,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 9,
+    "time_s": 0.5649922000011429,
+    "iters": 32,
+    "converged": true,
+    "final_res": 7.490477231212345e-07,
+    "psnr_db": 23.601408600278802
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 9,
+    "time_s": 0.49307630001567304,
+    "iters": 27,
+    "converged": true,
+    "final_res": 7.830010892321151e-07,
+    "psnr_db": 21.925965753091916
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 9,
+    "time_s": 3.030846300011035,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.00026297798554371853,
+    "psnr_db": 25.542031026569877
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 9,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 10,
+    "time_s": 0.5819479000056162,
+    "iters": 35,
+    "converged": true,
+    "final_res": 9.215070100915735e-07,
+    "psnr_db": 26.88236486287506
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 10,
+    "time_s": 0.5849611999874469,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.115522805314144e-07,
+    "psnr_db": 25.428759855565126
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 10,
+    "time_s": 2.780067699990468,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0009058360960073786,
+    "psnr_db": 26.159682288063056
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 10,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 11,
+    "time_s": 0.5655884000007063,
+    "iters": 33,
+    "converged": true,
+    "final_res": 9.023468370409568e-07,
+    "psnr_db": 28.545241819131014
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 11,
+    "time_s": 0.5080650999734644,
+    "iters": 27,
+    "converged": true,
+    "final_res": 9.424789374615775e-07,
+    "psnr_db": 26.53461288398772
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 11,
+    "time_s": 2.857185600005323,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0006363179751344873,
+    "psnr_db": 30.915133414795044
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 11,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 12,
+    "time_s": 0.6970729999884497,
+    "iters": 36,
+    "converged": true,
+    "final_res": 8.453754381000878e-07,
+    "psnr_db": 23.94674210834824
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 12,
+    "time_s": 0.8077054000168573,
+    "iters": 30,
+    "converged": true,
+    "final_res": 7.198524973699764e-07,
+    "psnr_db": 22.198071629175278
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 12,
+    "time_s": 2.857587699982105,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0036887330133265747,
+    "psnr_db": 27.046478328616388
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 12,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 13,
+    "time_s": 0.6091657999786548,
+    "iters": 33,
+    "converged": true,
+    "final_res": 9.374428806624901e-07,
+    "psnr_db": 23.974804438857976
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 13,
+    "time_s": 0.5482793999835849,
+    "iters": 28,
+    "converged": true,
+    "final_res": 6.415697486009958e-07,
+    "psnr_db": 22.547912207355548
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 13,
+    "time_s": 3.2122941999987233,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0006056277140812884,
+    "psnr_db": 27.02007734414145
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 13,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 14,
+    "time_s": 0.633055600017542,
+    "iters": 35,
+    "converged": true,
+    "final_res": 8.01298532003028e-07,
+    "psnr_db": 21.39790862850947
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 14,
+    "time_s": 1.1673088000097778,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.82546655389915e-07,
+    "psnr_db": 19.990327640425654
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 14,
+    "time_s": 2.9393464000022504,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0013659484179219057,
+    "psnr_db": 27.277574677672508
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 14,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261219,
+    "signal": 15,
+    "time_s": 0.690003900002921,
+    "iters": 34,
+    "converged": true,
+    "final_res": 9.542535589229184e-07,
+    "psnr_db": 20.981962247927697
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261219,
+    "signal": 15,
+    "time_s": 0.5528385000070557,
+    "iters": 29,
+    "converged": true,
+    "final_res": 6.197402915787363e-07,
+    "psnr_db": 20.091630924251174
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261219,
+    "signal": 15,
+    "time_s": 2.7782824000169057,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.002253329293210863,
+    "psnr_db": 27.724477293837992
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261219,
+    "signal": 15,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 0,
+    "time_s": 0.7298079000029247,
+    "iters": 31,
+    "converged": true,
+    "final_res": 9.325194684450214e-07,
+    "psnr_db": 24.177657441577054
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 0,
+    "time_s": 0.45699259999673814,
+    "iters": 27,
+    "converged": true,
+    "final_res": 7.779958648183798e-07,
+    "psnr_db": 23.459764399359486
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 0,
+    "time_s": 2.778692499996396,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0004085390994202149,
+    "psnr_db": 24.257784756209716
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 0,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 1,
+    "time_s": 0.664541600010125,
+    "iters": 34,
+    "converged": true,
+    "final_res": 7.390718569233466e-07,
+    "psnr_db": 21.45127867487038
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 1,
+    "time_s": 0.5181524000072386,
+    "iters": 29,
+    "converged": true,
+    "final_res": 6.530225240493542e-07,
+    "psnr_db": 20.20458175457003
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 1,
+    "time_s": 2.7118251000065356,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.000590872278095947,
+    "psnr_db": 24.773933371021556
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 1,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 2,
+    "time_s": 0.681578299991088,
+    "iters": 36,
+    "converged": true,
+    "final_res": 8.248676718951307e-07,
+    "psnr_db": 25.419572759122744
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 2,
+    "time_s": 0.5294040000007953,
+    "iters": 30,
+    "converged": true,
+    "final_res": 9.842134968956548e-07,
+    "psnr_db": 24.392560591181926
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 2,
+    "time_s": 2.834667199989781,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0030175989929764097,
+    "psnr_db": 26.307236500395554
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 2,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 3,
+    "time_s": 0.7022154000005685,
+    "iters": 36,
+    "converged": true,
+    "final_res": 8.409975091866924e-07,
+    "psnr_db": 21.55623046508907
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 3,
+    "time_s": 0.5336202000034973,
+    "iters": 30,
+    "converged": true,
+    "final_res": 8.706819398516819e-07,
+    "psnr_db": 19.56054979041061
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 3,
+    "time_s": 2.88439570000628,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.001237627963464266,
+    "psnr_db": 25.498205909440152
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 3,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 4,
+    "time_s": 0.7136268999893218,
+    "iters": 35,
+    "converged": true,
+    "final_res": 9.822409462862653e-07,
+    "psnr_db": 21.900443281993542
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 4,
+    "time_s": 0.4569631000049412,
+    "iters": 30,
+    "converged": true,
+    "final_res": 7.557855529125753e-07,
+    "psnr_db": 21.253531333321387
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 4,
+    "time_s": 2.8491418000194244,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0010196687673409695,
+    "psnr_db": 22.74152398654859
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 4,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 5,
+    "time_s": 0.7106665000028443,
+    "iters": 34,
+    "converged": true,
+    "final_res": 9.906872256407392e-07,
+    "psnr_db": 22.297439032960263
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 5,
+    "time_s": 0.4530881999817211,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.897624081189432e-07,
+    "psnr_db": 20.226623070592098
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 5,
+    "time_s": 2.9514114999910817,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0029063010581278957,
+    "psnr_db": 25.98324401895422
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 5,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 6,
+    "time_s": 0.6974984999978915,
+    "iters": 36,
+    "converged": true,
+    "final_res": 8.435645111612617e-07,
+    "psnr_db": 22.109982620506734
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 6,
+    "time_s": 0.5331588000117335,
+    "iters": 30,
+    "converged": true,
+    "final_res": 9.682174301818036e-07,
+    "psnr_db": 20.377183263654235
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 6,
+    "time_s": 2.72525429999223,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0018657300142619871,
+    "psnr_db": 27.532764743998342
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 6,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 7,
+    "time_s": 0.8271585000038613,
+    "iters": 35,
+    "converged": true,
+    "final_res": 7.4784601293475e-07,
+    "psnr_db": 20.75739226282245
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 7,
+    "time_s": 0.6011004000029061,
+    "iters": 29,
+    "converged": true,
+    "final_res": 7.121190762676545e-07,
+    "psnr_db": 19.979196878143853
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 7,
+    "time_s": 2.784701099997619,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.00034187787995966517,
+    "psnr_db": 24.298989544643103
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 7,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 8,
+    "time_s": 0.6067028999968898,
+    "iters": 30,
+    "converged": true,
+    "final_res": 7.600656017917999e-07,
+    "psnr_db": 19.259280913068796
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 8,
+    "time_s": 0.48777700000209734,
+    "iters": 28,
+    "converged": true,
+    "final_res": 7.979618005103829e-07,
+    "psnr_db": 17.774068974095584
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 8,
+    "time_s": 2.951641199993901,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.002786930579857742,
+    "psnr_db": 23.66446199239892
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 8,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 9,
+    "time_s": 0.7654244999866933,
+    "iters": 35,
+    "converged": true,
+    "final_res": 9.418786092220673e-07,
+    "psnr_db": 23.300653700261094
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 9,
+    "time_s": 0.6080344000074547,
+    "iters": 30,
+    "converged": true,
+    "final_res": 6.737726268216584e-07,
+    "psnr_db": 21.56156812394526
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 9,
+    "time_s": 2.856487599987304,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0032961065209105214,
+    "psnr_db": 27.293867651664577
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 9,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 10,
+    "time_s": 0.7035907999961637,
+    "iters": 35,
+    "converged": true,
+    "final_res": 8.074810975391684e-07,
+    "psnr_db": 25.67496082330255
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 10,
+    "time_s": 0.5747926000040025,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.978427709318434e-07,
+    "psnr_db": 24.51012987438215
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 10,
+    "time_s": 3.1386530000017956,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0008700693325895962,
+    "psnr_db": 26.87188229422081
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 10,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 11,
+    "time_s": 0.6844424999726471,
+    "iters": 33,
+    "converged": true,
+    "final_res": 8.87888561279331e-07,
+    "psnr_db": 20.507465632769453
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 11,
+    "time_s": 0.5390815999999177,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.861484482696906e-07,
+    "psnr_db": 19.300090929610597
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 11,
+    "time_s": 2.758580900001107,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0006790436653118554,
+    "psnr_db": 25.913565240669968
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 11,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 12,
+    "time_s": 0.6795258999918588,
+    "iters": 34,
+    "converged": true,
+    "final_res": 8.468704162027114e-07,
+    "psnr_db": 23.254887317500213
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 12,
+    "time_s": 0.410233500006143,
+    "iters": 28,
+    "converged": true,
+    "final_res": 9.947302772981471e-07,
+    "psnr_db": 21.67674509870395
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 12,
+    "time_s": 2.963282899989281,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0015774580736268372,
+    "psnr_db": 24.804709016366495
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 12,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 13,
+    "time_s": 0.7524450999917462,
+    "iters": 36,
+    "converged": true,
+    "final_res": 7.553986866466634e-07,
+    "psnr_db": 24.216419670736613
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 13,
+    "time_s": 0.5971982999762986,
+    "iters": 31,
+    "converged": true,
+    "final_res": 8.581327986210491e-07,
+    "psnr_db": 22.765793492142322
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 13,
+    "time_s": 3.143474900018191,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0012802098480935616,
+    "psnr_db": 24.5692731523085
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 13,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 14,
+    "time_s": 0.6561821000068448,
+    "iters": 33,
+    "converged": true,
+    "final_res": 9.376900269778452e-07,
+    "psnr_db": 23.237409495610336
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 14,
+    "time_s": 0.7812286000116728,
+    "iters": 28,
+    "converged": true,
+    "final_res": 6.893141892608653e-07,
+    "psnr_db": 22.208677982684964
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 14,
+    "time_s": 2.915624699991895,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0020907502935985085,
+    "psnr_db": 28.09883422983743
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 14,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261220,
+    "signal": 15,
+    "time_s": 0.546970199997304,
+    "iters": 34,
+    "converged": true,
+    "final_res": 7.912081227057607e-07,
+    "psnr_db": 20.786815547047247
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261220,
+    "signal": 15,
+    "time_s": 0.5648532999912277,
+    "iters": 28,
+    "converged": true,
+    "final_res": 9.7652298099955e-07,
+    "psnr_db": 19.205293286511452
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261220,
+    "signal": 15,
+    "time_s": 2.960897399985697,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0017601073664660699,
+    "psnr_db": 26.70666212633298
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261220,
+    "signal": 15,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 0,
+    "time_s": 0.5267981000069994,
+    "iters": 32,
+    "converged": true,
+    "final_res": 9.148497610981145e-07,
+    "psnr_db": 22.122032410385476
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 0,
+    "time_s": 0.596961300005205,
+    "iters": 29,
+    "converged": true,
+    "final_res": 6.737222407550672e-07,
+    "psnr_db": 20.58092392532417
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 0,
+    "time_s": 2.8167750000138767,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0005065795858657878,
+    "psnr_db": 26.727496479112634
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 0,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 1,
+    "time_s": 0.5455875000043306,
+    "iters": 34,
+    "converged": true,
+    "final_res": 8.560211615436817e-07,
+    "psnr_db": 21.791743645195126
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 1,
+    "time_s": 0.5847706000204198,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.701806770580188e-07,
+    "psnr_db": 20.0716455266593
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 1,
+    "time_s": 2.6747929000121076,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0021497054016515506,
+    "psnr_db": 28.900743761837106
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 1,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 2,
+    "time_s": 0.5722835999913514,
+    "iters": 32,
+    "converged": true,
+    "final_res": 8.20257284832423e-07,
+    "psnr_db": 22.791144472854604
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 2,
+    "time_s": 0.518856099981349,
+    "iters": 27,
+    "converged": true,
+    "final_res": 8.957951666255796e-07,
+    "psnr_db": 20.496687315015834
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 2,
+    "time_s": 2.795564700005343,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0006211834860672975,
+    "psnr_db": 27.748669265128655
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 2,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 3,
+    "time_s": 0.6849091000040062,
+    "iters": 34,
+    "converged": true,
+    "final_res": 7.748409662024304e-07,
+    "psnr_db": 20.954756005200746
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 3,
+    "time_s": 0.5685352000000421,
+    "iters": 28,
+    "converged": true,
+    "final_res": 9.556016428509677e-07,
+    "psnr_db": 19.193671223529126
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 3,
+    "time_s": 3.0241562000010163,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0012876430287496773,
+    "psnr_db": 25.0021434905841
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 3,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 4,
+    "time_s": 0.6004690999980085,
+    "iters": 32,
+    "converged": true,
+    "final_res": 7.908133394380775e-07,
+    "psnr_db": 21.809727123976646
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 4,
+    "time_s": 0.585556899983203,
+    "iters": 29,
+    "converged": true,
+    "final_res": 9.728559050513425e-07,
+    "psnr_db": 19.36425811579111
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 4,
+    "time_s": 2.8448244000028353,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0006527109178193071,
+    "psnr_db": 28.062777846075555
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 4,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 5,
+    "time_s": 0.5696200999955181,
+    "iters": 34,
+    "converged": true,
+    "final_res": 7.476421240791867e-07,
+    "psnr_db": 19.972844502523756
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 5,
+    "time_s": 0.7154864000040106,
+    "iters": 28,
+    "converged": true,
+    "final_res": 8.54361217292536e-07,
+    "psnr_db": 18.52391244522099
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 5,
+    "time_s": 3.0547360999917146,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0019243939944409312,
+    "psnr_db": 27.204254788916124
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 5,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 6,
+    "time_s": 0.6664012999972329,
+    "iters": 31,
+    "converged": true,
+    "final_res": 8.461044548935506e-07,
+    "psnr_db": 21.386834036563155
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 6,
+    "time_s": 0.4227450000180397,
+    "iters": 26,
+    "converged": true,
+    "final_res": 7.879230538430738e-07,
+    "psnr_db": 20.030046785370637
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 6,
+    "time_s": 3.593432399997255,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0024076575113206435,
+    "psnr_db": 27.502936243623388
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 6,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 7,
+    "time_s": 0.47264660001383163,
+    "iters": 29,
+    "converged": true,
+    "final_res": 7.797807702312174e-07,
+    "psnr_db": 25.646583953025235
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 7,
+    "time_s": 0.49702049998450093,
+    "iters": 25,
+    "converged": true,
+    "final_res": 9.788819012365496e-07,
+    "psnr_db": 23.845137621305557
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 7,
+    "time_s": 2.947420800017426,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0023122590228141855,
+    "psnr_db": 28.28421567166832
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 7,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 8,
+    "time_s": 0.535375599982217,
+    "iters": 34,
+    "converged": true,
+    "final_res": 7.067214669111379e-07,
+    "psnr_db": 25.27131314818467
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 8,
+    "time_s": 0.6069905000040308,
+    "iters": 30,
+    "converged": true,
+    "final_res": 6.567385750948402e-07,
+    "psnr_db": 23.18083465119858
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 8,
+    "time_s": 3.490270700014662,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.002279442188365699,
+    "psnr_db": 26.58480491494146
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 8,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 9,
+    "time_s": 0.8724032000172883,
+    "iters": 30,
+    "converged": true,
+    "final_res": 8.795234367726316e-07,
+    "psnr_db": 19.296264156666215
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 9,
+    "time_s": 0.8313558000081684,
+    "iters": 27,
+    "converged": true,
+    "final_res": 7.60095485146703e-07,
+    "psnr_db": 17.009954493464548
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 9,
+    "time_s": 4.280846099980408,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.001136086101372463,
+    "psnr_db": 23.82796849826628
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 9,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 10,
+    "time_s": 2.0635662999993656,
+    "iters": 33,
+    "converged": true,
+    "final_res": 8.962966542629524e-07,
+    "psnr_db": 24.39630997840405
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 10,
+    "time_s": 0.6242680000141263,
+    "iters": 30,
+    "converged": true,
+    "final_res": 6.967856074368001e-07,
+    "psnr_db": 23.168407465421094
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 10,
+    "time_s": 3.69562230000156,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0006338441662415794,
+    "psnr_db": 25.808098714276003
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 10,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 11,
+    "time_s": 0.6510982000036165,
+    "iters": 35,
+    "converged": true,
+    "final_res": 7.264902601320939e-07,
+    "psnr_db": 23.812869357312174
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 11,
+    "time_s": 0.6669510999927297,
+    "iters": 30,
+    "converged": true,
+    "final_res": 8.650690261549596e-07,
+    "psnr_db": 23.122964062634345
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 11,
+    "time_s": 2.9665700999903493,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.001782956211743387,
+    "psnr_db": 25.323976713390046
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 11,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 12,
+    "time_s": 0.5913874999969266,
+    "iters": 30,
+    "converged": true,
+    "final_res": 9.476332072209574e-07,
+    "psnr_db": 21.550407936280685
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 12,
+    "time_s": 0.5210794000013266,
+    "iters": 26,
+    "converged": true,
+    "final_res": 7.21330553873221e-07,
+    "psnr_db": 20.252074565369753
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 12,
+    "time_s": 3.5849888999946415,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0008248896194424529,
+    "psnr_db": 21.78527819694128
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 12,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 13,
+    "time_s": 0.6891676000086591,
+    "iters": 33,
+    "converged": true,
+    "final_res": 6.981760052231017e-07,
+    "psnr_db": 19.37632533445267
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 13,
+    "time_s": 0.7102727000019513,
+    "iters": 30,
+    "converged": true,
+    "final_res": 8.59512835785732e-07,
+    "psnr_db": 18.13111785471127
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 13,
+    "time_s": 2.961164100008318,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0028629324104110757,
+    "psnr_db": 25.708049001723182
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 13,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 14,
+    "time_s": 0.5552327000186779,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.99446436219895e-07,
+    "psnr_db": 18.64006599834099
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 14,
+    "time_s": 0.5903240999905393,
+    "iters": 27,
+    "converged": true,
+    "final_res": 8.172944242432307e-07,
+    "psnr_db": 16.81325934642338
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 14,
+    "time_s": 2.98540099998354,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0015788284891101747,
+    "psnr_db": 27.158101035072146
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 14,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261221,
+    "signal": 15,
+    "time_s": 0.7787014000059571,
+    "iters": 32,
+    "converged": true,
+    "final_res": 9.0177940782606e-07,
+    "psnr_db": 21.78822109963377
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261221,
+    "signal": 15,
+    "time_s": 0.7605116000049748,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.694688964697169e-07,
+    "psnr_db": 20.440909752662506
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261221,
+    "signal": 15,
+    "time_s": 3.30146099999547,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0012556141766671964,
+    "psnr_db": 27.759118553134368
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261221,
+    "signal": 15,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 0,
+    "time_s": 0.8221231999923475,
+    "iters": 34,
+    "converged": true,
+    "final_res": 8.870682664604322e-07,
+    "psnr_db": 21.826318859681248
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 0,
+    "time_s": 0.7462146999896504,
+    "iters": 28,
+    "converged": true,
+    "final_res": 8.176647404754101e-07,
+    "psnr_db": 20.28402816159605
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 0,
+    "time_s": 2.9428121999953873,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0008682274824649889,
+    "psnr_db": 25.797375393130373
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 0,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 1,
+    "time_s": 0.7619944000034593,
+    "iters": 38,
+    "converged": true,
+    "final_res": 7.63892952067248e-07,
+    "psnr_db": 29.59064751940682
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 1,
+    "time_s": 0.6751169000053778,
+    "iters": 31,
+    "converged": true,
+    "final_res": 7.826619303838662e-07,
+    "psnr_db": 28.278389644532915
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 1,
+    "time_s": 2.9570198000001255,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.002463515283564327,
+    "psnr_db": 29.48656979652032
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 1,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 2,
+    "time_s": 0.5816511000157334,
+    "iters": 32,
+    "converged": true,
+    "final_res": 8.849004012404202e-07,
+    "psnr_db": 18.90583319441639
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 2,
+    "time_s": 0.5487957000150345,
+    "iters": 28,
+    "converged": true,
+    "final_res": 6.986397351714434e-07,
+    "psnr_db": 16.63043323309372
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 2,
+    "time_s": 2.876997899991693,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.002289559318808111,
+    "psnr_db": 23.172316289241493
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 2,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 3,
+    "time_s": 1.4305096000025515,
+    "iters": 31,
+    "converged": true,
+    "final_res": 7.155104796954782e-07,
+    "psnr_db": 27.872878443509563
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 3,
+    "time_s": 1.839005099987844,
+    "iters": 27,
+    "converged": true,
+    "final_res": 6.334006473874576e-07,
+    "psnr_db": 25.90834999587659
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 3,
+    "time_s": 9.317795199982356,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0006338479592608072,
+    "psnr_db": 27.0276585126719
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 3,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 4,
+    "time_s": 1.9551976999791805,
+    "iters": 36,
+    "converged": true,
+    "final_res": 7.022197930711035e-07,
+    "psnr_db": 21.198150083058703
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 4,
+    "time_s": 1.4416486999834888,
+    "iters": 29,
+    "converged": true,
+    "final_res": 7.481549370428157e-07,
+    "psnr_db": 19.788425913467307
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 4,
+    "time_s": 2.9336447999812663,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0013294775121896584,
+    "psnr_db": 24.581153923634965
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 4,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 5,
+    "time_s": 0.8118013000057545,
+    "iters": 35,
+    "converged": true,
+    "final_res": 9.893908958699629e-07,
+    "psnr_db": 19.093863336209697
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 5,
+    "time_s": 0.6271149000094738,
+    "iters": 29,
+    "converged": true,
+    "final_res": 7.359200450094298e-07,
+    "psnr_db": 17.458767766089956
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 5,
+    "time_s": 3.2696809000044595,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0027612610781494453,
+    "psnr_db": 24.92650799941667
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 5,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 6,
+    "time_s": 0.6176844000001438,
+    "iters": 35,
+    "converged": true,
+    "final_res": 7.31193742611027e-07,
+    "psnr_db": 23.186548244202157
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 6,
+    "time_s": 0.559451099979924,
+    "iters": 28,
+    "converged": true,
+    "final_res": 9.093709446405068e-07,
+    "psnr_db": 21.24557450000357
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 6,
+    "time_s": 3.0250776000029873,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0005455708369255796,
+    "psnr_db": 26.676520663861343
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 6,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 7,
+    "time_s": 1.6369875999807846,
+    "iters": 36,
+    "converged": true,
+    "final_res": 7.447308154857274e-07,
+    "psnr_db": 23.749014616231186
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 7,
+    "time_s": 0.5619760999979917,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.743416773334239e-07,
+    "psnr_db": 21.87854589006671
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 7,
+    "time_s": 3.4005061000061687,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0011721062529251522,
+    "psnr_db": 27.41649859909483
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 7,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 8,
+    "time_s": 0.638925899984315,
+    "iters": 36,
+    "converged": true,
+    "final_res": 8.406649907925742e-07,
+    "psnr_db": 23.25477493296721
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 8,
+    "time_s": 0.6007477999955881,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.27458067033086e-07,
+    "psnr_db": 20.982151363242426
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 8,
+    "time_s": 3.4940526999998838,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0010044319312428435,
+    "psnr_db": 27.2568922244729
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 8,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 9,
+    "time_s": 1.1120061000110582,
+    "iters": 36,
+    "converged": true,
+    "final_res": 7.073926943124147e-07,
+    "psnr_db": 20.36586320332956
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 9,
+    "time_s": 0.8710298000078183,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.646904556298674e-07,
+    "psnr_db": 18.066020410922135
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 9,
+    "time_s": 3.207798699993873,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.000922178011320303,
+    "psnr_db": 26.561202697781244
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 9,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 10,
+    "time_s": 0.6332443999999668,
+    "iters": 32,
+    "converged": true,
+    "final_res": 8.974119003198633e-07,
+    "psnr_db": 19.18892408760897
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 10,
+    "time_s": 0.5614531000028364,
+    "iters": 27,
+    "converged": true,
+    "final_res": 9.375280034169251e-07,
+    "psnr_db": 17.050234503737933
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 10,
+    "time_s": 2.8636403999989852,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0020404525860178457,
+    "psnr_db": 26.79694230369727
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 10,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 11,
+    "time_s": 0.8137127000081819,
+    "iters": 38,
+    "converged": true,
+    "final_res": 7.014192200288451e-07,
+    "psnr_db": 24.131989194925726
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 11,
+    "time_s": 0.573333400010597,
+    "iters": 31,
+    "converged": true,
+    "final_res": 8.737745381568494e-07,
+    "psnr_db": 21.61834145328804
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 11,
+    "time_s": 2.934471000015037,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.001277241408762084,
+    "psnr_db": 28.294522498470837
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 11,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 12,
+    "time_s": 0.7114994000003207,
+    "iters": 38,
+    "converged": true,
+    "final_res": 8.033181222585557e-07,
+    "psnr_db": 24.118737241926706
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 12,
+    "time_s": 0.5279409000067972,
+    "iters": 31,
+    "converged": true,
+    "final_res": 8.673019893154399e-07,
+    "psnr_db": 23.24264268866797
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 12,
+    "time_s": 3.0075878000061493,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0037347435984038248,
+    "psnr_db": 27.74710716842915
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 12,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 13,
+    "time_s": 0.6872572000138462,
+    "iters": 33,
+    "converged": true,
+    "final_res": 9.323629008710222e-07,
+    "psnr_db": 24.18379942213935
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 13,
+    "time_s": 0.45985230000223964,
+    "iters": 27,
+    "converged": true,
+    "final_res": 9.4978618833763e-07,
+    "psnr_db": 22.556657977703264
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 13,
+    "time_s": 2.8921782999823336,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.000621941349459765,
+    "psnr_db": 27.423658998465154
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 13,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 14,
+    "time_s": 0.7193478999834042,
+    "iters": 37,
+    "converged": true,
+    "final_res": 8.918229194720848e-07,
+    "psnr_db": 20.8675086491489
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 14,
+    "time_s": 0.6427345000265632,
+    "iters": 31,
+    "converged": true,
+    "final_res": 6.797113234951361e-07,
+    "psnr_db": 18.905191970630636
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 14,
+    "time_s": 2.9800667999952566,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0006548313457074577,
+    "psnr_db": 26.451968953568283
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 14,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261222,
+    "signal": 15,
+    "time_s": 0.5416771000018343,
+    "iters": 32,
+    "converged": true,
+    "final_res": 9.231866553197389e-07,
+    "psnr_db": 19.24305490048541
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261222,
+    "signal": 15,
+    "time_s": 0.5021105000050738,
+    "iters": 28,
+    "converged": true,
+    "final_res": 9.82659141389525e-07,
+    "psnr_db": 16.566428538764168
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261222,
+    "signal": 15,
+    "time_s": 2.8516055999789387,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0017486631269575427,
+    "psnr_db": 27.32299701731901
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261222,
+    "signal": 15,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 0,
+    "time_s": 0.6207284000120126,
+    "iters": 32,
+    "converged": true,
+    "final_res": 7.775228536211862e-07,
+    "psnr_db": 23.75803178012038
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 0,
+    "time_s": 0.48379969998495653,
+    "iters": 26,
+    "converged": true,
+    "final_res": 9.754101416594203e-07,
+    "psnr_db": 22.31560920257637
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 0,
+    "time_s": 2.9791311000008136,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0003710135472026009,
+    "psnr_db": 24.455088611522633
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 0,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 1,
+    "time_s": 0.7830202000041027,
+    "iters": 35,
+    "converged": true,
+    "final_res": 9.398445129466784e-07,
+    "psnr_db": 21.946194888340912
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 1,
+    "time_s": 0.6462630000023637,
+    "iters": 29,
+    "converged": true,
+    "final_res": 7.058217803992651e-07,
+    "psnr_db": 21.203294503460928
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 1,
+    "time_s": 3.694908300007228,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0004186799076683611,
+    "psnr_db": 24.339474443254815
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 1,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 2,
+    "time_s": 0.7897335999878123,
+    "iters": 34,
+    "converged": true,
+    "final_res": 9.863470496207226e-07,
+    "psnr_db": 22.587219927748784
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 2,
+    "time_s": 1.991019300010521,
+    "iters": 29,
+    "converged": true,
+    "final_res": 7.078917173930588e-07,
+    "psnr_db": 21.34871266147911
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 2,
+    "time_s": 6.526433899998665,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0012161027985829094,
+    "psnr_db": 23.968326811102592
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 2,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 3,
+    "time_s": 0.7707681999891065,
+    "iters": 36,
+    "converged": true,
+    "final_res": 7.631810136278431e-07,
+    "psnr_db": 22.865606612504305
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 3,
+    "time_s": 0.4984068999765441,
+    "iters": 30,
+    "converged": true,
+    "final_res": 7.912158441803128e-07,
+    "psnr_db": 21.486108555321447
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 3,
+    "time_s": 3.111292699992191,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0028210789081616616,
+    "psnr_db": 31.49818185230535
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 3,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 4,
+    "time_s": 0.6199863000074401,
+    "iters": 36,
+    "converged": true,
+    "final_res": 9.089751121297227e-07,
+    "psnr_db": 23.02267892351398
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 4,
+    "time_s": 0.5561595999752171,
+    "iters": 30,
+    "converged": true,
+    "final_res": 9.583826187790861e-07,
+    "psnr_db": 21.111787009943118
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 4,
+    "time_s": 3.2581552999909036,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0023515488473688376,
+    "psnr_db": 28.911943441207374
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 4,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 5,
+    "time_s": 0.5621590000228025,
+    "iters": 37,
+    "converged": true,
+    "final_res": 9.54335668577757e-07,
+    "psnr_db": 19.01907892992763
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 5,
+    "time_s": 0.950932699983241,
+    "iters": 31,
+    "converged": true,
+    "final_res": 8.540855152790657e-07,
+    "psnr_db": 16.577379152680955
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 5,
+    "time_s": 3.422336199990241,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0015556125017911898,
+    "psnr_db": 22.265108783305337
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 5,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 6,
+    "time_s": 0.5984763999877032,
+    "iters": 35,
+    "converged": true,
+    "final_res": 7.023315349767456e-07,
+    "psnr_db": 22.75025554148194
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 6,
+    "time_s": 0.6287035999994259,
+    "iters": 28,
+    "converged": true,
+    "final_res": 7.959121979280465e-07,
+    "psnr_db": 21.499056757472292
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 6,
+    "time_s": 3.4596243999840226,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0011449373193352208,
+    "psnr_db": 26.818699902078187
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 6,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 7,
+    "time_s": 0.6563664000132121,
+    "iters": 32,
+    "converged": true,
+    "final_res": 9.229810792590889e-07,
+    "psnr_db": 19.373137244398304
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 7,
+    "time_s": 0.39249490000656806,
+    "iters": 26,
+    "converged": true,
+    "final_res": 9.329209901769885e-07,
+    "psnr_db": 17.673596171764885
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 7,
+    "time_s": 3.0732372000056785,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.000971462301321733,
+    "psnr_db": 21.98687553385023
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 7,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 8,
+    "time_s": 0.706518999999389,
+    "iters": 37,
+    "converged": true,
+    "final_res": 6.986832731381378e-07,
+    "psnr_db": 22.792859972446525
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 8,
+    "time_s": 0.6510039999848232,
+    "iters": 30,
+    "converged": true,
+    "final_res": 9.33182405303197e-07,
+    "psnr_db": 21.26949749035306
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 8,
+    "time_s": 3.232646399992518,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0010693672533577448,
+    "psnr_db": 24.40889085834138
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 8,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 9,
+    "time_s": 0.6819284000084735,
+    "iters": 35,
+    "converged": true,
+    "final_res": 8.086103126236473e-07,
+    "psnr_db": 23.327924723713217
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 9,
+    "time_s": 0.554444000008516,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.515501416476798e-07,
+    "psnr_db": 21.33457636602155
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 9,
+    "time_s": 3.144413200003328,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0016939832209798573,
+    "psnr_db": 26.25337281910818
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 9,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 10,
+    "time_s": 0.8315120000042953,
+    "iters": 35,
+    "converged": true,
+    "final_res": 9.419083459109312e-07,
+    "psnr_db": 22.33949377713552
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 10,
+    "time_s": 0.903314399998635,
+    "iters": 29,
+    "converged": true,
+    "final_res": 7.70744114392937e-07,
+    "psnr_db": 20.843260933076326
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 10,
+    "time_s": 4.191198699991219,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0008413716573640925,
+    "psnr_db": 24.880461812356888
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 10,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 11,
+    "time_s": 0.6639259999792557,
+    "iters": 33,
+    "converged": true,
+    "final_res": 8.215237684225757e-07,
+    "psnr_db": 20.27116535385232
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 11,
+    "time_s": 0.6417475000198465,
+    "iters": 28,
+    "converged": true,
+    "final_res": 7.972346250746519e-07,
+    "psnr_db": 17.551690585694665
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 11,
+    "time_s": 3.160493500006851,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0022691272727573663,
+    "psnr_db": 27.8522028439774
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 11,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 12,
+    "time_s": 0.6706109000078868,
+    "iters": 36,
+    "converged": true,
+    "final_res": 9.666441366541117e-07,
+    "psnr_db": 20.388587805065804
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 12,
+    "time_s": 0.8888271999894641,
+    "iters": 31,
+    "converged": true,
+    "final_res": 7.41070828933395e-07,
+    "psnr_db": 19.37654098291087
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 12,
+    "time_s": 3.7929727000009734,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.00119092101976469,
+    "psnr_db": 28.49314336879672
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 12,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 13,
+    "time_s": 0.7914262999838684,
+    "iters": 36,
+    "converged": true,
+    "final_res": 7.672308341607877e-07,
+    "psnr_db": 24.208541469053042
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 13,
+    "time_s": 0.5454490999982227,
+    "iters": 29,
+    "converged": true,
+    "final_res": 9.81288293599808e-07,
+    "psnr_db": 21.436619805764188
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 13,
+    "time_s": 3.372908200020902,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0011586140888676132,
+    "psnr_db": 29.029002876429114
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 13,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 14,
+    "time_s": 0.7422962000127882,
+    "iters": 35,
+    "converged": true,
+    "final_res": 9.471280574082348e-07,
+    "psnr_db": 22.084707921025387
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 14,
+    "time_s": 0.5992057000112254,
+    "iters": 29,
+    "converged": true,
+    "final_res": 8.181837318737915e-07,
+    "psnr_db": 21.103362442779346
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 14,
+    "time_s": 3.6061548000143375,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0016723524906962894,
+    "psnr_db": 24.33712106998293
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 14,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  },
+  {
+    "method": "certifip_pnp_alpha_0.5",
+    "seed": 20261223,
+    "signal": 15,
+    "time_s": 0.5746457999921404,
+    "iters": 37,
+    "converged": true,
+    "final_res": 9.508934611889279e-07,
+    "psnr_db": 20.667240886987738
+  },
+  {
+    "method": "bare_pnp_alpha_1.0",
+    "seed": 20261223,
+    "signal": 15,
+    "time_s": 0.7073258000018541,
+    "iters": 31,
+    "converged": true,
+    "final_res": 6.881168403889831e-07,
+    "psnr_db": 18.866536101416713
+  },
+  {
+    "method": "tv_admm",
+    "seed": 20261223,
+    "signal": 15,
+    "time_s": 3.0321170999959577,
+    "iters": 150,
+    "converged": false,
+    "final_res": 0.0017819983146490808,
+    "psnr_db": 25.664039841876956
+  },
+  {
+    "method": "scico_pnp",
+    "seed": 20261223,
+    "signal": 15,
+    "skipped": true,
+    "reason": "scico install failed (Windows long-path)"
+  }
+]

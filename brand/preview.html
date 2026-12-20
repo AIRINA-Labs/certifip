@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>certifip — logo concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2b4a;
+    --orange: #e8743c;
+    --cream: #fdfbf6;
+    --muted: #6b7a95;
+    --border: #e5e8ef;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, system-ui, Helvetica, Arial, sans-serif;
+    background: var(--cream);
+    color: var(--navy);
+    line-height: 1.55;
+    padding: 56px 48px 96px;
+  }
+  header { max-width: 1100px; margin: 0 auto 56px; }
+  header h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 48px;
+    letter-spacing: -0.02em;
+    margin: 0 0 12px;
+  }
+  header p {
+    max-width: 700px;
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 17px;
+  }
+  .palette {
+    margin: 24px 0 0;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 13px;
+  }
+  .swatch {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--border); border-radius: 4px; background: #fff;
+  }
+  .swatch i {
+    display: inline-block; width: 14px; height: 14px;
+    border-radius: 2px; border: 1px solid rgba(0,0,0,0.08);
+  }
+  main { max-width: 1100px; margin: 0 auto; }
+
+  h2.section-head {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 32px;
+    letter-spacing: -0.01em;
+    margin: 64px 0 6px;
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 24px;
+    max-width: 720px;
+  }
+  .section-badge {
+    display: inline-block;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 11px;
+    color: var(--orange);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    background: rgba(232, 116, 60, 0.08);
+    padding: 4px 10px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+  }
+  .concept {
+    border: 1px solid var(--border); background: #ffffff;
+    border-radius: 8px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .concept-head {
+    padding: 18px 22px 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .concept-head .row {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  }
+  .concept-head h3 {
+    margin: 0;
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500; font-style: italic;
+    font-size: 22px;
+    color: var(--navy);
+  }
+  .concept-head .tag {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 11px; color: var(--orange);
+    letter-spacing: 1.6px; text-transform: uppercase; white-space: nowrap;
+  }
+  .concept-head p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+  .concept-art {
+    padding: 20px; display: flex; justify-content: center; align-items: center;
+    background: #ffffff; flex-grow: 1;
+  }
+  .concept-art.cream { background: #fdfbf6; }
+  .concept-art object, .concept-art img {
+    max-width: 100%; height: auto; max-height: 380px;
+  }
+  .concept-notes {
+    padding: 14px 22px 18px;
+    font-size: 13px; color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: #fbfbfc;
+  }
+  .concept-notes b { color: var(--navy); font-weight: 600; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding: 32px 36px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+  .hero img, .hero object { max-width: 100%; height: auto; }
+  .hero .caption h3 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 500; font-style: italic;
+    font-size: 28px; margin: 0 0 12px;
+  }
+  .hero .caption p { color: var(--muted); margin: 0 0 12px; }
+  .hero code {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 13px; background: #f4f4f5;
+    padding: 2px 6px; border-radius: 3px;
+  }
+  footer {
+    max-width: 1100px; margin: 72px auto 0;
+    color: var(--muted); font-size: 14px;
+  }
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>certifip — logo concepts</h1>
+  <p>Fifteen concepts in the navy / orange palette. The <strong>surprise set</strong> (F–J) breaks away from the pyregtools register: each concept embodies a distinct face of fixed-point theory — a real cobweb plot, a phase-portrait vector field, the <code>x*</code> sigil itself, the Sierpinski attractor, and an iteration ouroboros. The <strong>graphic set</strong> (A–E) stays in the pyregtools register of circular badges with pointillist detail. The <strong>typographic set</strong> (01–05) is pure wordmark, for text-heavy contexts.</p>
+  <div class="palette">
+    <span class="swatch"><i style="background:#1a2b4a"></i>navy &nbsp;#1a2b4a</span>
+    <span class="swatch"><i style="background:#e8743c"></i>orange &nbsp;#e8743c</span>
+    <span class="swatch"><i style="background:#fdfbf6"></i>cream &nbsp;#fdfbf6</span>
+    <span class="swatch"><i style="background:#0f172a"></i>ink &nbsp;#0f172a</span>
+    <span class="swatch"><i style="background:#4a5a76"></i>muted &nbsp;#4a5a76</span>
+  </div>
+</header>
+
+<main>
+
+  <h2 class="section-head">Working defaults</h2>
+  <p class="section-sub">Current promoted pair: <strong>Concept H</strong> as the graphic logomark and <strong>Concept 04</strong> as the inline wordmark.</p>
+  <div class="hero">
+    <img src="logomark.svg" alt="certifip logomark (Concept H)">
+    <div class="caption">
+      <h3>Logomark — Concept H (x* sigil)</h3>
+      <p>Italic serif <em>x</em> in navy with a six-petal orange asterisk floating on the upper-right shoulder as the superscript * marker. Below: <code>∈ Fix(T)</code>. The mathematical notation <code>x*</code> IS the brand.</p>
+      <p>Files: <code>brand/logomark.svg</code>, <code>brand/logomark.png</code> (512 px).</p>
+    </div>
+  </div>
+  <div class="hero" style="margin-top: 16px">
+    <img src="wordmark.svg" alt="certifip wordmark (Concept 04)">
+    <div class="caption">
+      <h3>Wordmark — Concept 04 (stacked equation)</h3>
+      <p>Orange monospace equation <code>x = T(x)</code> on top, thin navy rule, and the bold <code>certifip</code> wordmark below. Editorial register; good for a README hero inline next to body text, for slide title cards, and for paper figures.</p>
+      <p>Files: <code>brand/wordmark.svg</code>, <code>brand/wordmark-mono.svg</code> (dark ground), <code>brand/wordmark.png</code> (640 px).</p>
+    </div>
+  </div>
+
+  <h2 class="section-head"><span class="section-badge">New — surprise set</span></h2>
+  <h2 class="section-head" style="margin-top: 0">Five marks that each embody a distinct face of fixed-point theory</h2>
+  <p class="section-sub">Each one picks a different aspect of the theory and turns it into the mark: the classic 1D iteration diagram, the phase-space view, the standard mathematical notation, the fractal self-portrait, the loop that closes on itself. These are deliberately more ambitious than the pyregtools-register concepts below.</p>
+  <div class="grid">
+
+    <section class="concept">
+      <div class="concept-head">
+        <div class="row">
+          <h3>F — Cobweb plot</h3>
+          <span class="tag">the 1D iteration diagram</span>
+        </div>
+        <p>A real cobweb plot of the contraction <code>T(x) = 0.65x + 0.175</code>: identity line <code>y = x</code>, the navy contraction curve, and the orange staircase bouncing between them to land on the orange fixed-point dot at the intersection. Iterates <code>x₀, x₁, x₂</code> labelled on the axis.</p>
+      </div>
+      <div class="concept-art"><object data="surprise-F-cobweb.svg" type="image/svg+xml"></object></div>
+      <p class="concept-notes"><b>Use when:</b> you want the mark to <em>be</em> the concept — a textbook figure turned brand. <b>Risk:</b> reads as a slide, not a logo; needs context to survive at small sizes.</p>
+    </section>
+
+    <section class="concept">
+      <div class="concept-head">
+        <div class="row">
+          <h3>G — Phase portrait</h3>
+          <span class="tag">Banach from above</span>
+        </div>
+        <p>A velocity field: every arrow in the badge points toward a central orange attractor, length shrinking on approach, colour fading from navy outer to orange inner. The whole theorem geometrically, as if viewed from above the phase plane.</p>
+      </div>
+      <div class="concept-art"><object data="surprise-G-phase-portrait.svg" type="image/svg+xml"></object></div>
+      <p class="concept-notes"><b>Use when:</b> you want a dense, information-rich mark that rewards a second look. <b>Risk:</b> reads as a weather chart; may feel busy on a business card.</p>
+    </section>
+
+    <section class="concept">
+      <div class="concept-head">
+        <div class="row">
+          <h3>H — x* sigil</h3>
+          <span class="tag">the fixed-point marker itself</span>
+        </div>
+        <p>The mathematical notation <code>x*</code> turned into the brand. Big italic serif <em>x</em> in navy, with a six-petal orange asterisk floating on its upper-right shoulder as the superscript * marker. Below: <code>∈ Fix(T)</code>. Reads to anyone who has ever stated a fixed-point theorem.</p>
+      </div>
+      <div class="concept-art cream"><object data="surprise-H-x-asterisk.svg" type="image/svg+xml"></object></div>
+      <p class="concept-notes"><b>Use when:</b> the primary audience is mathematical; the mark will live on papers and talks. <b>Risk:</b> relies on the viewer knowing what <code>x*</code> means.</p>
+    </section>
+
+    <section class="concept">
+      <div class="concept-head">
+        <div class="row">
+          <h3>I — Sierpinski attractor</h3>
+          <span class="tag">a fractal is a fixed point</span>
+        </div>
+        <p>A Sierpinski triangle generated by the chaos game: iterated random choice of one of three contractions. The whole figure is the fixed point of the IFS (Banach–Hutchinson). A pointillist self-portrait of the theorem. Vertex dots in navy, interior gradient navy→orange.</p>
+      </div>
+      <div class="concept-art"><object data="surprise-I-sierpinski.svg" type="image/svg+xml"></object></div>
+      <p class="concept-notes"><b>Use when:</b> you want a mark with an insider joke that rewards mathematical readers. <b>Risk:</b> looks like other fractal logos at small sizes; the IFS context is lost without a tagline.</p>
+    </section>
+
+    <section class="concept">
+      <div class="concept-head">
+        <div class="row">
+          <h3>J — Ouroboros arrow</h3>
+          <span class="tag">T loops back to x</span>
+        </div>
+        <p>A thick navy arrow curved into a near-circle, with the arrowhead approaching the orange fixed-point dot at the right-hand opening. Labels <code>T</code>, <code>T²</code>, <code>T³</code> along the arc. The visual reading: iterating <code>T</code> returns the input to itself.</p>
+      </div>
+      <div class="concept-art"><object data="surprise-J-ouroboros.svg" type="image/svg+xml"></object></div>
+      <p class="concept-notes"><b>Use when:</b> you want the simplest possible mark that still carries the iteration metaphor. <b>Risk:</b> reads as a generic "reload" / "refresh" icon at small sizes.</p>
+    </section>
+
+  </div>
+
+  <h2 class="section-head">Graphic set — the pyregtools register</h2>
+  <p class="section-sub">Circular badges with pointillist detail; closer to the pyregtools aesthetic. Kept here for comparison.</p>
+  <div class="grid">
+    <section class="concept">
+      <div class="concept-head"><div class="row"><h3>A — Attractor C</h3><span class="tag">letter + spiral</span></div></div>
+      <div class="concept-art cream"><object data="graphic-A-attractor-c.svg" type="image/svg+xml"></object></div>
+    </section>
+    <section class="concept">
+      <div class="concept-head"><div class="row"><h3>B — Spiral Collapse</h3><span class="tag">current default</span></div></div>
+      <div class="concept-art"><object data="graphic-B-spiral-collapse.svg" type="image/svg+xml"></object></div>
+    </section>
+    <section class="concept">
+      <div class="concept-head"><div class="row"><h3>C — Converging Field</h3><span class="tag">pyregtools-close</span></div></div>
+      <div class="concept-art"><object data="graphic-C-converging-field.svg" type="image/svg+xml"></object></div>
+    </section>
+    <section class="concept">
+      <div class="concept-head"><div class="row"><h3>D — Fixed-Point Bracket</h3><span class="tag">minimal / mathematical</span></div></div>
+      <div class="concept-art"><object data="graphic-D-fixed-point-bracket.svg" type="image/svg+xml"></object></div>
+    </section>
+    <section class="concept">
+      <div class="concept-head"><div class="row"><h3>E — Orbital Rings</h3><span class="tag">geometric decay</span></div></div>
+      <div class="concept-art"><object data="graphic-E-orbital-rings.svg" type="image/svg+xml"></object></div>
+    </section>
+  </div>
+
+  <h2 class="section-head">Typographic set — the inline register</h2>
+  <p class="section-sub">Pure-type wordmarks; best for README headers inside text-heavy pages.</p>
+  <div class="grid">
+    <section class="concept">
+      <div class="concept-head"><div class="row"><h3>01 — Mono + accent</h3><span class="tag">safe default</span></div></div>
+      <div class="concept-art"><object data="concept-01-mono-accent.svg" type="image/svg+xml" width="520"></object></div>
+    </section>
+    <section class="concept">
+      <div class="concept-head"><div class="row"><h3>02 — Editorial serif</h3><span class="tag">academic</span></div></div>
+      <div class="concept-art cream"><object data="concept-02-editorial-serif.svg" type="image/svg+xml" width="520"></object></div>
+    </section>
+    <section class="concept">
+      <div class="concept-head"><div class="row"><h3>03 — Geometric + dot</h3><span class="tag">meaningful mark</span></div></div>
+      <div class="concept-art"><object data="concept-03-geometric-dot.svg" type="image/svg+xml" width="520"></object></div>
+    </section>
+    <section class="concept">
+      <div class="concept-head"><div class="row"><h3>04 — Stacked equation</h3><span class="tag">editorial / covers</span></div></div>
+      <div class="concept-art"><object data="concept-04-stacked-equation.svg" type="image/svg+xml" width="520"></object></div>
+    </section>
+    <section class="concept">
+      <div class="concept-head"><div class="row"><h3>05 — Boxed mono</h3><span class="tag">dev-tool</span></div></div>
+      <div class="concept-art"><object data="concept-05-boxed-mono.svg" type="image/svg+xml" width="520"></object></div>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <p>Surprise set generated by <code>brand/_build_surprise_logos.py</code>. Graphic set by <code>brand/_build_graphic_logos.py</code>. All SVGs use open-license fonts (JetBrains Mono, IBM Plex Mono, Inter, Fraunces) via Google Fonts. To swap the working logo, copy one of the five surprise SVGs (or any other concept) over <code>logomark.svg</code>. The final identity should still be commissioned from a professional designer against <a href="logo-brief.md"><code>logo-brief.md</code></a>.</p>
+</footer>
+
+</body>
+</html>

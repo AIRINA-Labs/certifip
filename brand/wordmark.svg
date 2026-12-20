@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220">
+  <title>certifip — concept 04 — stacked wordmark + equation</title>
+  <desc>Vertical stack: small-caps equation "x = T(x)" on top, large wordmark below. Monochrome navy with orange equation accent.</desc>
+  <rect width="720" height="220" fill="#ffffff"/>
+  <g font-family="JetBrains Mono, IBM Plex Mono, Consolas, monospace" font-size="24" letter-spacing="3" fill="#e8743c">
+    <text x="62" y="60">x = T(x)</text>
+  </g>
+  <line x1="60" y1="78" x2="300" y2="78" stroke="#1a2b4a" stroke-width="1.5"/>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" font-size="112" font-weight="700" letter-spacing="-6" fill="#1a2b4a">
+    <text x="60" y="176">certifip</text>
+  </g>
+</svg>

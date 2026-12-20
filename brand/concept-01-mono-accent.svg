@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" font-family="JetBrains Mono, IBM Plex Mono, Consolas, Menlo, monospace">
+  <title>certifip — concept 01 — mono + accent</title>
+  <desc>Monospace wordmark, navy body with an orange "ip" ending, short orange rule, small-caps subtitle.</desc>
+  <rect width="720" height="200" fill="#ffffff"/>
+  <g font-size="96" font-weight="600" letter-spacing="-3" fill="#1a2b4a">
+    <text x="60" y="118">certif<tspan font-weight="700" fill="#e8743c">ip</tspan></text>
+  </g>
+  <line x1="60" y1="134" x2="134" y2="134" stroke="#e8743c" stroke-width="2.4"/>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" font-size="18" font-style="italic" fill="#4a5a76" letter-spacing="2">
+    <text x="62" y="162">CERTIFIED FIXED-POINT ITERATION</text>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+=== fig_convergence_regimes ===
+(a) Picard final residual = 1.892e-15
+(a) empirical rate per step ~ 0.5411 (L=0.7)
+(b) KM final = 3.711e-02, Halpern final = 6.650e-03, Picard final = 5.619e-02
+(c) Picard final = 2.826e-15, Anderson final = 1.808e-15, safeguards used = 47
+(c) speedup (iterations to reach 1e-6): Picard = 34; Anderson = 33.
